@@ -60,7 +60,7 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   last.status == AdviceStatus.applyUrea
-                      ? '${t.applyUrea}: ${t.ureaAmount(num2(context, last.ureaKg))}'
+                      ? '${t.applyUrea} · ${num2(context, last.ureaKg)} ${isBn(context) ? 'কেজি' : 'kg'}'
                       : t.noUrea,
                   style: const TextStyle(fontSize: 18, color: AppColors.lime),
                 ),

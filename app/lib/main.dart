@@ -27,7 +27,10 @@ void _registerFontLicenses() {
 
 class NfLccApp extends StatelessWidget {
   final AppState state;
-  const NfLccApp({super.key, required this.state});
+
+  /// First screen; defaults to [HomeScreen]. Used by the screenshot tool.
+  final Widget? home;
+  const NfLccApp({super.key, required this.state, this.home});
 
   @override
   Widget build(BuildContext context) => AppScope(
@@ -46,7 +49,7 @@ class NfLccApp extends StatelessWidget {
               GlobalCupertinoLocalizations.delegate,
             ],
             theme: buildTheme(state.locale),
-            home: const HomeScreen(),
+            home: home ?? const HomeScreen(),
           ),
         ),
       );

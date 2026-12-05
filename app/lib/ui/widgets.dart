@@ -83,6 +83,10 @@ class LccScale extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final main = lccLevels.where((l) => l.value == l.value.roundToDouble()).toList();
+    // Mark only the panel nearest to the value (ties, e.g. 3.5, mark both).
+    final nearest = highlight == null
+        ? double.infinity
+        : main.map((l) => (l.value - highlight!).abs()).reduce((a, b) => a < b ? a : b);
     return Row(children: [
       for (final lv in main)
         Expanded(
@@ -93,7 +97,7 @@ class LccScale extends StatelessWidget {
               decoration: BoxDecoration(
                 color: labColor(lv.lab),
                 borderRadius: BorderRadius.circular(10),
-                border: highlight != null && (highlight! - lv.value).abs() < 0.75
+                border: highlight != null && ((highlight! - lv.value).abs() - nearest).abs() < 1e-9
                     ? Border.all(color: AppColors.lime, width: 3)
                     : null,
               ),

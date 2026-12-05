@@ -18,16 +18,22 @@ class _FieldSetupScreenState extends State<FieldSetupScreen> {
   Method method = Method.transplanted;
   DateTime planting = DateTime.now();
   final area = TextEditingController(text: '33');
+  bool _loaded = false;
+  bool _editing = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    if (_loaded) return;
+    _loaded = true;
     final f = AppScope.of(context).field;
-    if (f != null && area.text == '33') {
+    if (f != null) {
+      _editing = true;
       season = f.season;
       method = f.method;
       planting = f.plantingDate;
-      area.text = f.areaDecimal.toString();
+      final a = f.areaDecimal;
+      area.text = a == a.roundToDouble() ? a.toStringAsFixed(0) : a.toString();
     }
   }
 
@@ -68,7 +74,7 @@ class _FieldSetupScreenState extends State<FieldSetupScreen> {
     final t = AppLocalizations.of(context);
     final parsed = double.tryParse(area.text.trim());
     return AppPage(
-      title: t.setUpField,
+      title: _editing ? t.editField : t.setUpField,
       body: ListView(padding: const EdgeInsets.all(16), children: [
         Text(t.season, style: const TextStyle(fontSize: 18)),
         Row(children: [

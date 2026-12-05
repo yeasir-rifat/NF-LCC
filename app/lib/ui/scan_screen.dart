@@ -18,7 +18,15 @@ import 'widgets.dart';
 const _framesPerLeaf = 5;
 
 class ScanScreen extends StatefulWidget {
-  const ScanScreen({super.key});
+  /// Shown instead of the live camera (screenshots/tests only).
+  @visibleForTesting
+  final Widget? previewOverride;
+
+  /// Status message to show with [previewOverride] (screenshots/tests only).
+  @visibleForTesting
+  final String? messageOverride;
+
+  const ScanScreen({super.key, this.previewOverride, this.messageOverride});
 
   @override
   State<ScanScreen> createState() => _ScanScreenState();
@@ -35,7 +43,8 @@ class _ScanScreenState extends State<ScanScreen> {
   @override
   void initState() {
     super.initState();
-    _init();
+    _message = widget.messageOverride;
+    if (widget.previewOverride == null) _init();
   }
 
   Future<void> _init() async {
@@ -56,7 +65,10 @@ class _ScanScreenState extends State<ScanScreen> {
       if (!mounted) return;
       setState(() => _cam = cam);
     } on CameraException catch (e) {
-      setState(() => _error = e.code);
+      if (mounted) setState(() => _error = e.code);
+    } on Exception catch (e) {
+      // e.g. no camera on the device, or the plugin is unavailable
+      if (mounted) setState(() => _error = e.runtimeType.toString());
     }
   }
 
@@ -142,12 +154,12 @@ class _ScanScreenState extends State<ScanScreen> {
         Expanded(
           child: _error != null
               ? Center(child: Text('${t.cameraDenied} ($_error)'))
-              : _cam == null
+              : _cam == null && widget.previewOverride == null
                   ? const Center(child: CircularProgressIndicator())
                   : Stack(fit: StackFit.expand, children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(24),
-                        child: CameraPreview(_cam!),
+                        child: widget.previewOverride ?? CameraPreview(_cam!),
                       ),
                       Center(
                         child: FractionallySizedBox(
@@ -204,7 +216,7 @@ class _ScanScreenState extends State<ScanScreen> {
           child: FilledButton.icon(
             icon: const Icon(Icons.camera, size: 28),
             label: Text(_message != null && _messageIsError ? t.rescan : t.capture),
-            onPressed: _cam == null || _capturing
+            onPressed: (_cam == null && widget.previewOverride == null) || _capturing
                 ? null
                 : () => setState(() {
                       _frameValues.clear();

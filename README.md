@@ -139,6 +139,8 @@
 
 বড় বাটন, কম লেখা, এক স্ক্রিনে একটি কাজ, লগইন ছাড়া।
 
+সব স্ক্রিনের ছবি: [docs/screens/overview.png](docs/screens/overview.png) (আলাদা ছবি [docs/screens/](docs/screens/)-এ)। নতুন করে তৈরি করতে: `cd app` তারপর `flutter test tool/screenshots_test.dart --dart-define=OUT=../docs/screens`।
+
 | স্ক্রিন | বিষয়বস্তু |
 |---|---|
 | হোম | জমির তথ্য, গতবারের ফলাফল, LCC স্কেল, স্ক্যান বাটন |
