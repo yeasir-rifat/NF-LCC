@@ -1,0 +1,79 @@
+{
+  "status": "PLACEHOLDER - not for fertilizer advice",
+  "note": "Derived from an IRRI Rice Knowledge Bank web JPEG. Web image colors are not colorimetric. Replace with colorimeter/spectrophotometer measurements of a physical IRRI LCC (D65, d:8 SCI).",
+  "source_image": "docs/lcc-card/irri/leaf-color-chart-device.jpg",
+  "source_url": "http://www.knowledgebank.irri.org/images/stories/leaf-color-chart-device.jpg",
+  "illuminant": "D65 (image assumed sRGB)",
+  "levels": [
+    {
+      "lcc": 2,
+      "lab": [
+        48.16,
+        -19.54,
+        46.7
+      ],
+      "srgb_hex": "#697A1A",
+      "source": "irri_image_patch"
+    },
+    {
+      "lcc": 2.5,
+      "lab": [
+        42.42,
+        -18.02,
+        39.87
+      ],
+      "srgb_hex": "#5A6B1C",
+      "source": "lab_midpoint"
+    },
+    {
+      "lcc": 3,
+      "lab": [
+        36.68,
+        -16.51,
+        33.04
+      ],
+      "srgb_hex": "#4C5C1D",
+      "source": "irri_image_patch"
+    },
+    {
+      "lcc": 3.5,
+      "lab": [
+        31.16,
+        -14.3,
+        26.91
+      ],
+      "srgb_hex": "#414F1D",
+      "source": "lab_midpoint"
+    },
+    {
+      "lcc": 4,
+      "lab": [
+        25.64,
+        -12.09,
+        20.78
+      ],
+      "srgb_hex": "#35411C",
+      "source": "irri_image_patch"
+    },
+    {
+      "lcc": 4.5,
+      "lab": [
+        19.98,
+        -10.01,
+        15.28
+      ],
+      "srgb_hex": "#293419",
+      "source": "lab_midpoint"
+    },
+    {
+      "lcc": 5,
+      "lab": [
+        14.32,
+        -7.94,
+        9.79
+      ],
+      "srgb_hex": "#1E2716",
+      "source": "irri_image_patch"
+    }
+  ]
+}
