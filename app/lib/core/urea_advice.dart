@@ -19,7 +19,8 @@ const int readingsPerField = 10;
 const int minBelow = 6;
 const int intervalDays = 10;
 const int recheckDays = 5;
-const Set<double> validReadings = {2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0};
+/// LCC readings are 2..5 in 0.5 steps (card rule 5: midway = average of two panels).
+bool isValidReading(double r) => r >= 2 && r <= 5 && (r * 2) == (r * 2).roundToDouble();
 
 class FieldInfo {
   final Season season;
@@ -86,7 +87,7 @@ UreaAdvice advise(FieldInfo f, List<double> readings, DateTime today) {
   if (readings.length != readingsPerField) {
     throw ArgumentError('need exactly $readingsPerField readings, got ${readings.length}');
   }
-  final bad = readings.where((r) => !validReadings.contains(r)).toList();
+  final bad = readings.where((r) => !isValidReading(r)).toList();
   if (bad.isNotEmpty) throw ArgumentError('readings must be on the 0.5 grid 2..5: $bad');
   final below = readings.where((r) => r < thr).length;
   if (below >= minBelow) {

@@ -116,11 +116,14 @@ class _FieldSetupScreenState extends State<FieldSetupScreen> {
         onPressed: parsed == null || parsed <= 0
             ? null
             : () {
+                // Read the text at press time, not from the last build.
+                final value = double.tryParse(area.text.trim());
+                if (value == null || value <= 0) return;
                 AppScope.of(context).saveField(FieldInfo(
                   season: season,
                   method: method,
                   plantingDate: planting,
-                  areaDecimal: parsed,
+                  areaDecimal: value,
                 ));
                 Navigator.pop(context);
               },

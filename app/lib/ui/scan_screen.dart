@@ -39,6 +39,7 @@ class _ScanScreenState extends State<ScanScreen> {
   }
 
   Future<void> _init() async {
+    final isIos = Theme.of(context).platform == TargetPlatform.iOS;
     try {
       final cams = await availableCameras();
       final back = cams.firstWhere((c) => c.lensDirection == CameraLensDirection.back,
@@ -47,9 +48,7 @@ class _ScanScreenState extends State<ScanScreen> {
         back,
         ResolutionPreset.medium,
         enableAudio: false,
-        imageFormatGroup: Theme.of(context).platform == TargetPlatform.iOS
-            ? ImageFormatGroup.bgra8888
-            : ImageFormatGroup.yuv420,
+        imageFormatGroup: isIos ? ImageFormatGroup.bgra8888 : ImageFormatGroup.yuv420,
       );
       await cam.initialize();
       await cam.setFlashMode(FlashMode.off); // README §4: no flash
