@@ -1,5 +1,7 @@
 name: Build apps
 
+# iOS is paused for now (2026-12-07); app/ios/ is kept for later.
+
 # Run from the Actions tab: Actions -> Build apps -> Run workflow.
 on:
   workflow_dispatch:
@@ -65,26 +67,3 @@ jobs:
           name: dlcc-android
           path: dlcc-android.apk
 
-  ios:
-    name: iOS IPA (unsigned)
-    needs: test
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: ${{ env.FLUTTER_CHANNEL }}
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          cache: true
-      - name: Build unsigned IPA
-        working-directory: app
-        run: |
-          flutter pub get
-          flutter build ios --release --no-codesign
-          mkdir -p Payload
-          cp -R build/ios/iphoneos/Runner.app Payload/
-          zip -qr ../dlcc-ios-unsigned.ipa Payload
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dlcc-ios-unsigned
-          path: dlcc-ios-unsigned.ipa
