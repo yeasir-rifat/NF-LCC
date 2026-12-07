@@ -38,7 +38,7 @@ class NfLccApp extends StatelessWidget {
         child: ListenableBuilder(
           listenable: state,
           builder: (context, _) => MaterialApp(
-            title: 'NF LCC',
+            title: 'DLCC',
             debugShowCheckedModeBanner: false,
             locale: state.locale,
             supportedLocales: AppLocalizations.supportedLocales,

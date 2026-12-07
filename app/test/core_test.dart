@@ -1,11 +1,11 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nf_lcc/core/color.dart';
-import 'package:nf_lcc/core/lcc_match.dart';
-import 'package:nf_lcc/core/lcc_presets.dart';
-import 'package:nf_lcc/core/leaf_color.dart';
-import 'package:nf_lcc/core/urea_advice.dart';
+import 'package:dlcc/core/color.dart';
+import 'package:dlcc/core/lcc_match.dart';
+import 'package:dlcc/core/lcc_presets.dart';
+import 'package:dlcc/core/leaf_color.dart';
+import 'package:dlcc/core/urea_advice.dart';
 
 // Sharma, Wu & Dalal (2005) CIEDE2000 test data.
 const sharma = [

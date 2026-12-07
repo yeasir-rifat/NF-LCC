@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nf_lcc/main.dart';
-import 'package:nf_lcc/state/app_state.dart';
+import 'package:dlcc/main.dart';
+import 'package:dlcc/state/app_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

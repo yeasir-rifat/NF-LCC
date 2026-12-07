@@ -1,5 +1,5 @@
-name: nf_lcc
-description: "NF LCC — read the rice leaf color with the phone camera and get BRRI/DAE urea advice."
+name: dlcc
+description: "DLCC — read the rice leaf color with the phone camera and get BRRI/DAE urea advice."
 publish_to: "none"
 version: 0.1.0+1
 

@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'NF LCC';
+  String get appName => 'DLCC';
 
   @override
   String get tagline => 'Read the leaf, then fertilize';

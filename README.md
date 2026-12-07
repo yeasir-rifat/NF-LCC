@@ -1,4 +1,4 @@
-# NF LCC
+# DLCC
 
 **পাতা দেখে সার দিন** · *Read the leaf, then fertilize*
 
@@ -198,8 +198,8 @@ GitHub-এ **Actions → Build apps → Run workflow**। শেষে run-এ�
 
 | ফাইল | প্ল্যাটফর্ম | ইনস্টল |
 |---|---|---|
-| `nf-lcc-android.apk` | Android | ফোনে কপি করে খুলুন ("অজানা উৎস" অনুমতি দিতে হবে) |
-| `nf-lcc-ios-unsigned.ipa` | iOS | Windows/Mac-এ [Sideloadly](https://sideloadly.io) বা AltStore দিয়ে ফ্রি Apple ID-তে |
+| `dlcc-android.apk` | Android | ফোনে কপি করে খুলুন ("অজানা উৎস" অনুমতি দিতে হবে) |
+| `dlcc-ios-unsigned.ipa` | iOS | Windows/Mac-এ [Sideloadly](https://sideloadly.io) বা AltStore দিয়ে ফ্রি Apple ID-তে |
 
 workflow আগে Dart ও Python টেস্ট চালায়; টেস্ট ফেল করলে অ্যাপ বিল্ড হয় না।
 
@@ -251,7 +251,7 @@ python -m venv .venv
 - আসল চার্টের রঙ কোথায় মাপা হবে (BRRI বা বিশ্ববিদ্যালয়ের ল্যাব)
 - স্পর্শ মোড ধানের সরু পাতায় কতটা নির্ভরযোগ্য
 - ভয়েস ক্লিপ কে রেকর্ড করবেন; ইংরেজি অনুবাদ কে যাচাই করবেন
-- "NF LCC" নামটি Play Store ও ট্রেডমার্কে খালি কি না
+- "DLCC" নামটি Play Store ও ট্রেডমার্কে খালি কি না
 - iOS: Apple Developer অ্যাকাউন্ট কবে নেওয়া হবে
 
 ## সূত্র

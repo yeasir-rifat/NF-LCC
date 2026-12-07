@@ -1,4 +1,4 @@
-package com.nflcc.nf_lcc
+package com.dlcc.dlcc
 
 import io.flutter.embedding.android.FlutterActivity
 

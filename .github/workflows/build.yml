@@ -59,11 +59,11 @@ jobs:
         run: |
           flutter pub get
           flutter build apk --release
-          cp build/app/outputs/flutter-apk/app-release.apk ../nf-lcc-android.apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../dlcc-android.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: nf-lcc-android
-          path: nf-lcc-android.apk
+          name: dlcc-android
+          path: dlcc-android.apk
 
   ios:
     name: iOS IPA (unsigned)
@@ -83,8 +83,8 @@ jobs:
           flutter build ios --release --no-codesign
           mkdir -p Payload
           cp -R build/ios/iphoneos/Runner.app Payload/
-          zip -qr ../nf-lcc-ios-unsigned.ipa Payload
+          zip -qr ../dlcc-ios-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
-          name: nf-lcc-ios-unsigned
-          path: nf-lcc-ios-unsigned.ipa
+          name: dlcc-ios-unsigned
+          path: dlcc-ios-unsigned.ipa
