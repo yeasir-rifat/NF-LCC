@@ -13,13 +13,13 @@ class AppColors {
 }
 
 ThemeData buildTheme(Locale locale) {
-  // Kalpurush for Bangla; Inter for Latin text and digits in English mode.
-  final family = locale.languageCode == 'bn' ? 'Kalpurush' : 'Inter';
+  // Kalpurush for Bangla; Lato for Latin text and digits in English mode.
+  final family = locale.languageCode == 'bn' ? 'Kalpurush' : 'Lato';
   final base = ThemeData(
     brightness: Brightness.dark,
     useMaterial3: true,
     fontFamily: family,
-    fontFamilyFallback: const ['Kalpurush', 'Inter'],
+    fontFamilyFallback: const ['Kalpurush', 'Lato'],
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColors.limeDeep,
       brightness: Brightness.dark,

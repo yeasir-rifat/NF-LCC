@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,6 +33,20 @@ class Session {
       );
 }
 
+/// Why a leaf could not be measured; it is marked for a retake.
+enum LeafProblem { leafSmall, glare, dark, far, ambiguous, blurry }
+
+/// One leaf of the current measurement: an LCC value, or a [problem].
+/// [photo] is a small BMP kept in memory only, for the review screen.
+class LeafShot {
+  final double? lcc;
+  final LeafProblem? problem;
+  final Uint8List? photo;
+  const LeafShot.ok(double this.lcc, {this.photo}) : problem = null;
+  const LeafShot.failed(LeafProblem this.problem, {this.photo}) : lcc = null;
+  bool get ok => lcc != null;
+}
+
 /// App-wide state, persisted with shared_preferences (offline, no login).
 class AppState extends ChangeNotifier {
   static const _kLocale = 'locale', _kField = 'field', _kHistory = 'history';
@@ -40,7 +55,9 @@ class AppState extends ChangeNotifier {
   Locale locale;
   FieldInfo? field;
   final List<Session> history;
-  final List<double> currentReadings = [];
+  /// Leaves of the measurement in progress, by position; null = not taken yet.
+  final List<LeafShot?> shots = List.filled(readingsPerField, null);
+  final List<int> _takenOrder = [];
 
   AppState._(this._prefs, this.locale, this.field, this.history);
 
@@ -72,18 +89,43 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void addReading(double v) {
-    if (currentReadings.length < readingsPerField) currentReadings.add(v);
+  /// Measured LCC values, in leaf order (failed and missing leaves left out).
+  List<double> get currentReadings => [for (final x in shots) if (x != null && x.ok) x.lcc!];
+
+  /// First leaf not taken yet, or null when all are taken.
+  int? get nextSlot {
+    final i = shots.indexWhere((x) => x == null);
+    return i < 0 ? null : i;
+  }
+
+  int get takenCount => shots.where((x) => x != null).length;
+  bool get allTaken => takenCount == readingsPerField;
+  bool get allOk => shots.every((x) => x != null && x.ok);
+
+  void setShot(int i, LeafShot shot) {
+    shots[i] = shot;
+    _takenOrder
+      ..remove(i)
+      ..add(i);
     notifyListeners();
   }
 
-  void removeLastReading() {
-    if (currentReadings.isNotEmpty) currentReadings.removeLast();
+  /// Records a value for the next leaf (tests and screenshots).
+  void addReading(double v) {
+    final i = nextSlot;
+    if (i != null) setShot(i, LeafShot.ok(v));
+  }
+
+  /// Undoes the leaf taken last.
+  void removeLastShot() {
+    if (_takenOrder.isEmpty) return;
+    shots[_takenOrder.removeLast()] = null;
     notifyListeners();
   }
 
   void startSession() {
-    currentReadings.clear();
+    shots.fillRange(0, shots.length, null);
+    _takenOrder.clear();
     notifyListeners();
   }
 
