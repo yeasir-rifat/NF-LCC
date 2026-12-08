@@ -21,7 +21,7 @@ void _registerFontLicenses() {
     yield LicenseEntryWithLineBreaks(
         ['Kalpurush'], await rootBundle.loadString('assets/licenses/kalpurush_OFL.txt'));
     yield LicenseEntryWithLineBreaks(
-        ['Inter'], await rootBundle.loadString('assets/licenses/inter_OFL.txt'));
+        ['Lato'], await rootBundle.loadString('assets/licenses/lato_OFL.txt'));
   });
 }
 

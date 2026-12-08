@@ -9,7 +9,10 @@ import 'widgets.dart';
 
 class ResultScreen extends StatelessWidget {
   final UreaAdvice advice;
-  const ResultScreen({super.key, required this.advice});
+
+  /// Readings to show; defaults to the latest session (right after a scan).
+  final List<double>? readings;
+  const ResultScreen({super.key, required this.advice, this.readings});
 
   @override
   Widget build(BuildContext context) {
@@ -22,10 +25,11 @@ class ResultScreen extends StatelessWidget {
       AdviceStatus.tooEarly => (Icons.schedule, AppColors.gold, t.tooEarly),
       AdviceStatus.stopBooting => (Icons.flag, AppColors.gold, t.stopBooting),
     };
-    final readings = s.history.isNotEmpty &&
+    final readings = this.readings ??
+        (s.history.isNotEmpty &&
             (a.status == AdviceStatus.applyUrea || a.status == AdviceStatus.noUrea)
-        ? s.history.first.readings
-        : const <double>[];
+            ? s.history.first.readings
+            : const <double>[]);
     final avg = readings.isEmpty ? null : readings.reduce((x, y) => x + y) / readings.length;
 
     return AppPage(

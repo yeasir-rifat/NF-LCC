@@ -436,6 +436,426 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Licenses'**
   String get licenses;
+
+  /// No description provided for @fieldNav.
+  ///
+  /// In en, this message translates to:
+  /// **'Field'**
+  String get fieldNav;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @addField.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addField;
+
+  /// No description provided for @daysAfterTransplant.
+  ///
+  /// In en, this message translates to:
+  /// **'Planted'**
+  String get daysAfterTransplant;
+
+  /// No description provided for @daysAfterSowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sown'**
+  String get daysAfterSowing;
+
+  /// No description provided for @daysCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days ago'**
+  String daysCount(String n);
+
+  /// No description provided for @measuredTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} readings'**
+  String measuredTimes(String n);
+
+  /// No description provided for @tlTransplant.
+  ///
+  /// In en, this message translates to:
+  /// **'Planted'**
+  String get tlTransplant;
+
+  /// No description provided for @tlSowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sown'**
+  String get tlSowing;
+
+  /// No description provided for @tlStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get tlStart;
+
+  /// No description provided for @tlToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get tlToday;
+
+  /// No description provided for @tlBooting.
+  ///
+  /// In en, this message translates to:
+  /// **'Booting'**
+  String get tlBooting;
+
+  /// No description provided for @lastReadingOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last reading · {date}'**
+  String lastReadingOn(String date);
+
+  /// No description provided for @badgeNeedUrea.
+  ///
+  /// In en, this message translates to:
+  /// **'Urea needed'**
+  String get badgeNeedUrea;
+
+  /// No description provided for @badgeNoUrea.
+  ///
+  /// In en, this message translates to:
+  /// **'No urea'**
+  String get badgeNoUrea;
+
+  /// No description provided for @belowLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Below limit'**
+  String get belowLimit;
+
+  /// No description provided for @belowOfTen.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of 10'**
+  String belowOfTen(String n);
+
+  /// No description provided for @limitValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit {v}'**
+  String limitValue(String v);
+
+  /// No description provided for @nextReadingToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Next reading today'**
+  String get nextReadingToday;
+
+  /// No description provided for @nextReadingOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next reading {date}'**
+  String nextReadingOn(String date);
+
+  /// No description provided for @readingStartsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Readings start {date}'**
+  String readingStartsOn(String date);
+
+  /// No description provided for @bestTimeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Best between 8 and 10 am'**
+  String get bestTimeHint;
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get start;
+
+  /// No description provided for @startHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Top leaf of 10 plants · about 3 min'**
+  String get startHint;
+
+  /// No description provided for @fieldInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Field details'**
+  String get fieldInfo;
+
+  /// No description provided for @fieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Field name'**
+  String get fieldName;
+
+  /// No description provided for @fieldNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Pond-side field'**
+  String get fieldNameHint;
+
+  /// No description provided for @transplantedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Seedlings planted'**
+  String get transplantedHint;
+
+  /// No description provided for @directSeededShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct seeded'**
+  String get directSeededShort;
+
+  /// No description provided for @directSeededHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprouted seed sown'**
+  String get directSeededHint;
+
+  /// No description provided for @fieldArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Field area'**
+  String get fieldArea;
+
+  /// No description provided for @unitDecimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Decimal'**
+  String get unitDecimal;
+
+  /// No description provided for @unitBigha.
+  ///
+  /// In en, this message translates to:
+  /// **'Bigha'**
+  String get unitBigha;
+
+  /// No description provided for @unitKatha.
+  ///
+  /// In en, this message translates to:
+  /// **'Katha'**
+  String get unitKatha;
+
+  /// No description provided for @unitAcre.
+  ///
+  /// In en, this message translates to:
+  /// **'Acre'**
+  String get unitAcre;
+
+  /// No description provided for @variety.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice variety'**
+  String get variety;
+
+  /// No description provided for @optional.
+  ///
+  /// In en, this message translates to:
+  /// **'(optional)'**
+  String get optional;
+
+  /// No description provided for @varietyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. BRRI dhan 87'**
+  String get varietyHint;
+
+  /// No description provided for @saveField.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveField;
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days ago'**
+  String daysAgo(String n);
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @listen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get listen;
+
+  /// No description provided for @stopListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopListening;
+
+  /// No description provided for @noBanglaVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'No Bangla voice on this phone. Download one in Settings › Language › Text-to-speech.'**
+  String get noBanglaVoice;
+
+  /// No description provided for @noVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'No voice for reading aloud on this phone. Check Settings › Text-to-speech.'**
+  String get noVoice;
+
+  /// No description provided for @fieldSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your field details. Give the field a name. Choose the season, Aman or Boro. Choose the planting method, transplanted or direct seeded. Enter the transplanting or sowing date. Enter the field area in decimal, bigha, katha or acre. The rice variety is optional. Then tap Save.'**
+  String get fieldSpeech;
+
+  /// No description provided for @chartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Average LCC per reading'**
+  String get chartTitle;
+
+  /// No description provided for @ureaZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Urea zone'**
+  String get ureaZone;
+
+  /// No description provided for @legendBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Below limit · apply urea'**
+  String get legendBelow;
+
+  /// No description provided for @legendOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get legendOk;
+
+  /// No description provided for @legendUrea.
+  ///
+  /// In en, this message translates to:
+  /// **'Urea applied'**
+  String get legendUrea;
+
+  /// No description provided for @todayValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Today {v}'**
+  String todayValue(String v);
+
+  /// No description provided for @allReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'All readings'**
+  String get allReadings;
+
+  /// No description provided for @readingsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} readings · urea in {u}'**
+  String readingsSummary(String n, String u);
+
+  /// No description provided for @avgValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg {v}'**
+  String avgValue(String v);
+
+  /// No description provided for @kgUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get kgUnit;
+
+  /// No description provided for @ureaWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Urea'**
+  String get ureaWord;
+
+  /// No description provided for @downloadReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Download report'**
+  String get downloadReport;
+
+  /// No description provided for @reportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Report saved to Downloads'**
+  String get reportSaved;
+
+  /// No description provided for @openFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openFile;
+
+  /// No description provided for @reportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the report'**
+  String get reportFailed;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'LCC reading report'**
+  String get reportTitle;
+
+  /// No description provided for @reportMade.
+  ///
+  /// In en, this message translates to:
+  /// **'Made on {date}'**
+  String reportMade(String date);
+
+  /// No description provided for @reportDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get reportDate;
+
+  /// No description provided for @reportBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Below limit'**
+  String get reportBelow;
+
+  /// No description provided for @reportUrea.
+  ///
+  /// In en, this message translates to:
+  /// **'Urea (kg)'**
+  String get reportUrea;
+
+  /// No description provided for @reportTotalUrea.
+  ///
+  /// In en, this message translates to:
+  /// **'Total urea: {kg} kg'**
+  String reportTotalUrea(String kg);
+
+  /// No description provided for @reportFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'DLCC · following the BRRI/DAE LCC guide'**
+  String get reportFooter;
+
+  /// No description provided for @historySpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'Here are all past readings of your field. The chart shows the average LCC of each reading. Below the dashed line, urea is needed. The list shows each date, the average and how much urea was advised. Tap Download report to save everything on the phone.'**
+  String get historySpeech;
+
+  /// No description provided for @reportAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Advice'**
+  String get reportAdvice;
 }
 
 class _AppLocalizationsDelegate

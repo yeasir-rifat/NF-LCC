@@ -125,4 +125,31 @@ void main() {
       expect(advise(f, [], DateTime(2026, 3, 2)).status, AdviceStatus.stopBooting);
     });
   });
+
+  test('FieldInfo keeps name, variety and area unit; old saves still load', () {
+    final f = FieldInfo(
+      season: Season.boro,
+      method: Method.transplanted,
+      plantingDate: DateTime(2026, 11, 5),
+      areaDecimal: 66,
+      areaUnit: AreaUnit.bigha,
+      name: 'পুকুরপাড়',
+      variety: 'ব্রি ধান ৮৭',
+    );
+    final back = FieldInfo.fromJson(f.toJson());
+    expect(back.name, 'পুকুরপাড়');
+    expect(back.variety, 'ব্রি ধান ৮৭');
+    expect(back.areaUnit, AreaUnit.bigha);
+    expect(back.areaInUnit, 2);
+
+    final old = FieldInfo.fromJson({
+      'season': 'aman',
+      'method': 'directSeeded',
+      'plantingDate': '2026-07-01T00:00:00.000',
+      'areaDecimal': 33,
+      'bootingDate': null,
+    });
+    expect(old.name, isNull);
+    expect(old.areaUnit, AreaUnit.decimal);
+  });
 }

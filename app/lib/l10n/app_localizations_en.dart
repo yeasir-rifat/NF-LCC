@@ -195,4 +195,244 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get licenses => 'Licenses';
+
+  @override
+  String get fieldNav => 'Field';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get addField => 'Add';
+
+  @override
+  String get daysAfterTransplant => 'Planted';
+
+  @override
+  String get daysAfterSowing => 'Sown';
+
+  @override
+  String daysCount(String n) {
+    return '$n days ago';
+  }
+
+  @override
+  String measuredTimes(String n) {
+    return '$n readings';
+  }
+
+  @override
+  String get tlTransplant => 'Planted';
+
+  @override
+  String get tlSowing => 'Sown';
+
+  @override
+  String get tlStart => 'Start';
+
+  @override
+  String get tlToday => 'Today';
+
+  @override
+  String get tlBooting => 'Booting';
+
+  @override
+  String lastReadingOn(String date) {
+    return 'Last reading · $date';
+  }
+
+  @override
+  String get badgeNeedUrea => 'Urea needed';
+
+  @override
+  String get badgeNoUrea => 'No urea';
+
+  @override
+  String get belowLimit => 'Below limit';
+
+  @override
+  String belowOfTen(String n) {
+    return '$n of 10';
+  }
+
+  @override
+  String limitValue(String v) {
+    return 'Limit $v';
+  }
+
+  @override
+  String get nextReadingToday => 'Next reading today';
+
+  @override
+  String nextReadingOn(String date) {
+    return 'Next reading $date';
+  }
+
+  @override
+  String readingStartsOn(String date) {
+    return 'Readings start $date';
+  }
+
+  @override
+  String get bestTimeHint => 'Best between 8 and 10 am';
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String get startHint => 'Top leaf of 10 plants · about 3 min';
+
+  @override
+  String get fieldInfo => 'Field details';
+
+  @override
+  String get fieldName => 'Field name';
+
+  @override
+  String get fieldNameHint => 'e.g. Pond-side field';
+
+  @override
+  String get transplantedHint => 'Seedlings planted';
+
+  @override
+  String get directSeededShort => 'Direct seeded';
+
+  @override
+  String get directSeededHint => 'Sprouted seed sown';
+
+  @override
+  String get fieldArea => 'Field area';
+
+  @override
+  String get unitDecimal => 'Decimal';
+
+  @override
+  String get unitBigha => 'Bigha';
+
+  @override
+  String get unitKatha => 'Katha';
+
+  @override
+  String get unitAcre => 'Acre';
+
+  @override
+  String get variety => 'Rice variety';
+
+  @override
+  String get optional => '(optional)';
+
+  @override
+  String get varietyHint => 'e.g. BRRI dhan 87';
+
+  @override
+  String get saveField => 'Save';
+
+  @override
+  String daysAgo(String n) {
+    return '$n days ago';
+  }
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get listen => 'Listen';
+
+  @override
+  String get stopListening => 'Stop';
+
+  @override
+  String get noBanglaVoice =>
+      'No Bangla voice on this phone. Download one in Settings › Language › Text-to-speech.';
+
+  @override
+  String get noVoice =>
+      'No voice for reading aloud on this phone. Check Settings › Text-to-speech.';
+
+  @override
+  String get fieldSpeech =>
+      'Enter your field details. Give the field a name. Choose the season, Aman or Boro. Choose the planting method, transplanted or direct seeded. Enter the transplanting or sowing date. Enter the field area in decimal, bigha, katha or acre. The rice variety is optional. Then tap Save.';
+
+  @override
+  String get chartTitle => 'Average LCC per reading';
+
+  @override
+  String get ureaZone => 'Urea zone';
+
+  @override
+  String get legendBelow => 'Below limit · apply urea';
+
+  @override
+  String get legendOk => 'OK';
+
+  @override
+  String get legendUrea => 'Urea applied';
+
+  @override
+  String todayValue(String v) {
+    return 'Today $v';
+  }
+
+  @override
+  String get allReadings => 'All readings';
+
+  @override
+  String readingsSummary(String n, String u) {
+    return '$n readings · urea in $u';
+  }
+
+  @override
+  String avgValue(String v) {
+    return 'Avg $v';
+  }
+
+  @override
+  String get kgUnit => 'kg';
+
+  @override
+  String get ureaWord => 'Urea';
+
+  @override
+  String get downloadReport => 'Download report';
+
+  @override
+  String get reportSaved => 'Report saved to Downloads';
+
+  @override
+  String get openFile => 'Open';
+
+  @override
+  String get reportFailed => 'Could not save the report';
+
+  @override
+  String get reportTitle => 'LCC reading report';
+
+  @override
+  String reportMade(String date) {
+    return 'Made on $date';
+  }
+
+  @override
+  String get reportDate => 'Date';
+
+  @override
+  String get reportBelow => 'Below limit';
+
+  @override
+  String get reportUrea => 'Urea (kg)';
+
+  @override
+  String reportTotalUrea(String kg) {
+    return 'Total urea: $kg kg';
+  }
+
+  @override
+  String get reportFooter => 'DLCC · following the BRRI/DAE LCC guide';
+
+  @override
+  String get historySpeech =>
+      'Here are all past readings of your field. The chart shows the average LCC of each reading. Below the dashed line, urea is needed. The list shows each date, the average and how much urea was advised. Tap Download report to save everything on the phone.';
+
+  @override
+  String get reportAdvice => 'Advice';
 }

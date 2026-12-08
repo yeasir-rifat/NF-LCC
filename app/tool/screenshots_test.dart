@@ -18,6 +18,7 @@ import 'package:dlcc/state/app_state.dart';
 import 'package:dlcc/ui/field_setup_screen.dart';
 import 'package:dlcc/ui/help_screen.dart';
 import 'package:dlcc/ui/history_screen.dart';
+import 'package:dlcc/ui/report.dart';
 import 'package:dlcc/ui/home_screen.dart';
 import 'package:dlcc/ui/prep_screen.dart';
 import 'package:dlcc/ui/result_screen.dart';
@@ -37,12 +38,7 @@ Future<void> loadFonts() async {
   }
 
   await load('Kalpurush', ['assets/fonts/kalpurush.ttf']);
-  await load('Inter', [
-    'assets/fonts/inter_regular.ttf',
-    'assets/fonts/inter_medium.ttf',
-    'assets/fonts/inter_semibold.ttf',
-    'assets/fonts/inter_bold.ttf',
-  ]);
+  await load('Lato', ['assets/fonts/Lato-Regular.ttf', 'assets/fonts/Lato-Bold.ttf']);
   final sdk = Platform.environment['FLUTTER_ROOT'] ?? 'D:/tools/flutter';
   final icons = File('$sdk/bin/cache/artifacts/material_fonts/materialicons-regular.otf');
   final l = FontLoader('MaterialIcons')
@@ -52,22 +48,34 @@ Future<void> loadFonts() async {
 
 Map<String, Object> prefs({required String locale, bool withData = true}) {
   if (!withData) return {'locale': locale};
-  final field = FieldInfo(
-    season: Season.boro,
-    method: Method.transplanted,
-    plantingDate: today.subtract(const Duration(days: 38)),
-    areaDecimal: 66,
-  );
-  final s1 = Session(today, const [3.0, 3.0, 3.5, 3.0, 4.0, 3.0, 3.5, 3.0, 4.0, 3.0],
-      AdviceStatus.applyUrea, 18, today.add(const Duration(days: 10)));
-  final s2 = Session(today.subtract(const Duration(days: 10)),
-      const [4.0, 3.5, 4.0, 3.5, 4.0, 4.5, 3.5, 4.0, 3.0, 4.0], AdviceStatus.noUrea, 0,
-      today.subtract(const Duration(days: 5)));
+  final field = sampleField();
   return {
     'locale': locale,
     'field': jsonEncode(field.toJson()),
-    'history': jsonEncode([s1.toJson(), s2.toJson()]),
+    'history': jsonEncode([for (final x in sampleSessions()) x.toJson()]),
   };
+}
+
+FieldInfo sampleField() => FieldInfo(
+      season: Season.boro,
+      method: Method.transplanted,
+      plantingDate: today.subtract(const Duration(days: 38)),
+      areaDecimal: 66,
+      name: 'পুকুরপাড়ের জমি',
+      variety: 'ব্রি ধান ৮৯',
+    );
+
+/// Five readings like the design, newest first.
+List<Session> sampleSessions() {
+  Session s(int daysAgo, List<double> r, AdviceStatus st, double kg) =>
+      Session(today.subtract(Duration(days: daysAgo)), r, st, kg, today.add(Duration(days: 10 - daysAgo)));
+  return [
+    s(0, const [3.0, 3.0, 3.5, 3.0, 4.0, 3.0, 3.5, 3.0, 3.0, 3.0], AdviceStatus.applyUrea, 18),
+    s(10, const [4.0, 3.5, 4.0, 3.5, 4.0, 4.5, 3.5, 4.0, 3.0, 4.0], AdviceStatus.noUrea, 0),
+    s(17, const [3.5, 3.5, 4.0, 3.5, 3.5, 4.0, 3.0, 3.5, 3.5, 4.0], AdviceStatus.noUrea, 0),
+    s(27, const [3.0, 3.5, 3.0, 3.0, 3.5, 3.5, 3.0, 2.5, 3.5, 3.5], AdviceStatus.noUrea, 0),
+    s(37, const [3.0, 2.5, 3.0, 3.0, 3.0, 3.0, 2.5, 3.0, 3.0, 3.0], AdviceStatus.applyUrea, 18),
+  ];
 }
 
 Future<void> shoot(WidgetTester tester, String name, Widget Function(AppState) screen,
@@ -103,12 +111,17 @@ Widget leafPreview() {
 }
 
 void main() {
-  setUpAll(loadFonts);
+  setUpAll(() async {
+    HomeScreen.liveClock = false;
+    await loadFonts();
+  });
 
   setUp(() {
     final v = TestWidgetsFlutterBinding.instance.platformDispatcher.views.first;
     v.physicalSize = const Size(1080, 2340);
     v.devicePixelRatio = 3; // 360 x 780 logical, a common Android phone
+    v.padding = const FakeViewPadding(top: 72, bottom: 48); // 24dp status bar, 16dp gesture bar
+    v.viewPadding = const FakeViewPadding(top: 72, bottom: 48);
   });
 
   final apply = advise(
@@ -150,5 +163,18 @@ void main() {
     await shoot(tester, '10_history', (_) => const HistoryScreen());
     await shoot(tester, '11_help', (_) => const HelpScreen());
     await shoot(tester, '12_result_english', (_) => ResultScreen(advice: apply), locale: 'en');
+    await shoot(tester, '13_history_english', (_) => const HistoryScreen(), locale: 'en');
+    await shoot(tester, '14_history_empty', (_) => const HistoryScreen(), withData: false);
+
+    // PDF report pages, as images.
+    for (final locale in const ['bn', 'en']) {
+      await tester.runAsync(() async {
+        final pages = await renderReportPages(
+            locale: Locale(locale), field: sampleField(), sessions: sampleSessions(), now: today);
+        for (var i = 0; i < pages.length; i++) {
+          File('$outDir/15_report_${locale}_p${i + 1}.png').writeAsBytesSync(pages[i]);
+        }
+      });
+    }
   });
 }

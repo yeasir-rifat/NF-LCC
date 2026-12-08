@@ -23,7 +23,7 @@ class LanguageToggle extends StatelessWidget {
           ),
           child: Text(label,
               style: TextStyle(
-                fontFamily: label == 'EN' ? 'Inter' : 'Kalpurush',
+                fontFamily: label == 'EN' ? 'Lato' : 'Kalpurush',
                 fontWeight: FontWeight.w600,
                 color: active ? AppColors.bgTop : AppColors.text,
               )),

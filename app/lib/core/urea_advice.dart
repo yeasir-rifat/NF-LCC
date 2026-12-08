@@ -5,6 +5,19 @@ enum Season { aman, boro }
 
 enum Method { transplanted, directSeeded }
 
+/// Units the farmer can enter the field area in. Area is always stored in
+/// decimal (শতাংশ); 1 bigha = 33 decimal as on the BRRI/DAE card,
+/// 1 katha = 1/20 bigha, 1 acre = 100 decimal.
+enum AreaUnit {
+  decimal(1),
+  bigha(33),
+  katha(1.65),
+  acre(100);
+
+  final double decimals;
+  const AreaUnit(this.decimals);
+}
+
 enum AdviceStatus { tooEarly, stopBooting, applyUrea, noUrea }
 
 const Map<(Method, Season), int> startDay = {
@@ -28,6 +41,9 @@ class FieldInfo {
   final DateTime plantingDate; // transplanting date, or sowing date for direct seeded
   final double areaDecimal; // শতাংশ
   final DateTime? bootingDate; // থোড় এলে মাপা বন্ধ
+  final String? name; // farmer's own name for the field
+  final String? variety; // rice variety, optional
+  final AreaUnit areaUnit; // unit the area was entered in (display only)
 
   const FieldInfo({
     required this.season,
@@ -35,7 +51,13 @@ class FieldInfo {
     required this.plantingDate,
     required this.areaDecimal,
     this.bootingDate,
+    this.name,
+    this.variety,
+    this.areaUnit = AreaUnit.decimal,
   });
+
+  /// Area in the unit the farmer entered it in.
+  double get areaInUnit => areaDecimal / areaUnit.decimals;
 
   Map<String, Object?> toJson() => {
         'season': season.name,
@@ -43,6 +65,9 @@ class FieldInfo {
         'plantingDate': plantingDate.toIso8601String(),
         'areaDecimal': areaDecimal,
         'bootingDate': bootingDate?.toIso8601String(),
+        'name': name,
+        'variety': variety,
+        'areaUnit': areaUnit.name,
       };
 
   factory FieldInfo.fromJson(Map<String, Object?> j) => FieldInfo(
@@ -51,6 +76,9 @@ class FieldInfo {
         plantingDate: DateTime.parse(j['plantingDate'] as String),
         areaDecimal: (j['areaDecimal'] as num).toDouble(),
         bootingDate: j['bootingDate'] == null ? null : DateTime.parse(j['bootingDate'] as String),
+        name: j['name'] as String?,
+        variety: j['variety'] as String?,
+        areaUnit: AreaUnit.values.asNameMap()[j['areaUnit']] ?? AreaUnit.decimal,
       );
 }
 

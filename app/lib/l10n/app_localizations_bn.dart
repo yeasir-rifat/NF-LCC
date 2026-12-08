@@ -194,4 +194,244 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get licenses => 'লাইসেন্স';
+
+  @override
+  String get fieldNav => 'জমি';
+
+  @override
+  String get change => 'বদলান';
+
+  @override
+  String get addField => 'যোগ করুন';
+
+  @override
+  String get daysAfterTransplant => 'রোপণের পর';
+
+  @override
+  String get daysAfterSowing => 'বপনের পর';
+
+  @override
+  String daysCount(String n) {
+    return '$n দিন';
+  }
+
+  @override
+  String measuredTimes(String n) {
+    return '$n বার মাপা হয়েছে';
+  }
+
+  @override
+  String get tlTransplant => 'রোপণ';
+
+  @override
+  String get tlSowing => 'বপন';
+
+  @override
+  String get tlStart => 'মাপা শুরু';
+
+  @override
+  String get tlToday => 'আজ';
+
+  @override
+  String get tlBooting => 'থোড়';
+
+  @override
+  String lastReadingOn(String date) {
+    return 'শেষ মাপ · $date';
+  }
+
+  @override
+  String get badgeNeedUrea => 'সার লাগবে';
+
+  @override
+  String get badgeNoUrea => 'সার লাগেনি';
+
+  @override
+  String get belowLimit => 'সীমার নিচে';
+
+  @override
+  String belowOfTen(String n) {
+    return '১০টির $nটি';
+  }
+
+  @override
+  String limitValue(String v) {
+    return 'সীমা $v';
+  }
+
+  @override
+  String get nextReadingToday => 'পরের মাপ আজ';
+
+  @override
+  String nextReadingOn(String date) {
+    return 'পরের মাপ $date';
+  }
+
+  @override
+  String readingStartsOn(String date) {
+    return 'মাপা শুরু $date';
+  }
+
+  @override
+  String get bestTimeHint => 'সকাল ৮-১০টায় মাপলে ভালো';
+
+  @override
+  String get start => 'শুরু করুন';
+
+  @override
+  String get startHint => '১০টি গাছের উপরের পাতা · প্রায় ৩ মিনিট';
+
+  @override
+  String get fieldInfo => 'জমির তথ্য';
+
+  @override
+  String get fieldName => 'জমির নাম';
+
+  @override
+  String get fieldNameHint => 'যেমন: পুকুরপাড়ের জমি';
+
+  @override
+  String get transplantedHint => 'চারা লাগানো';
+
+  @override
+  String get directSeededShort => 'বোনা';
+
+  @override
+  String get directSeededHint => 'গজানো বীজ বপন';
+
+  @override
+  String get fieldArea => 'জমির পরিমাণ';
+
+  @override
+  String get unitDecimal => 'শতাংশ';
+
+  @override
+  String get unitBigha => 'বিঘা';
+
+  @override
+  String get unitKatha => 'কাঠা';
+
+  @override
+  String get unitAcre => 'একর';
+
+  @override
+  String get variety => 'ধানের জাত';
+
+  @override
+  String get optional => '(ইচ্ছা হলে)';
+
+  @override
+  String get varietyHint => 'যেমন: ব্রি ধান ৮৭';
+
+  @override
+  String get saveField => 'সংরক্ষণ করুন';
+
+  @override
+  String daysAgo(String n) {
+    return '$n দিন আগে';
+  }
+
+  @override
+  String get back => 'ফিরে যান';
+
+  @override
+  String get listen => 'শুনুন';
+
+  @override
+  String get stopListening => 'থামান';
+
+  @override
+  String get noBanglaVoice =>
+      'এই ফোনে বাংলা ভয়েস নেই। সেটিংস › ভাষা › টেক্সট-টু-স্পিচ থেকে বাংলা ভয়েস নামিয়ে নিন।';
+
+  @override
+  String get noVoice =>
+      'এই ফোনে পড়ে শোনানোর ভয়েস নেই। সেটিংস › টেক্সট-টু-স্পিচ দেখুন।';
+
+  @override
+  String get fieldSpeech =>
+      'জমির তথ্য দিন। জমির একটা নাম লিখুন। মৌসুম বাছুন, আমন না বোরো। চাষের ধরন বাছুন, রোপা না বোনা। চারা লাগানোর বা বীজ বোনার তারিখ দিন। জমির পরিমাণ লিখুন, শতাংশ, বিঘা, কাঠা বা একরে। ধানের জাত দেওয়া ইচ্ছা হলে। শেষে সংরক্ষণ করুন চাপুন।';
+
+  @override
+  String get chartTitle => 'গড় LCC, প্রতি মাপে';
+
+  @override
+  String get ureaZone => 'সার দেওয়ার এলাকা';
+
+  @override
+  String get legendBelow => 'সীমার নিচে · সার দিন';
+
+  @override
+  String get legendOk => 'ঠিক আছে';
+
+  @override
+  String get legendUrea => 'ইউরিয়া দেওয়া';
+
+  @override
+  String todayValue(String v) {
+    return 'আজ $v';
+  }
+
+  @override
+  String get allReadings => 'সব মাপ';
+
+  @override
+  String readingsSummary(String n, String u) {
+    return '$nটি মাপ · $uটিতে সার';
+  }
+
+  @override
+  String avgValue(String v) {
+    return 'গড় $v';
+  }
+
+  @override
+  String get kgUnit => 'কেজি';
+
+  @override
+  String get ureaWord => 'ইউরিয়া';
+
+  @override
+  String get downloadReport => 'রিপোর্ট ডাউনলোড করুন';
+
+  @override
+  String get reportSaved => 'রিপোর্ট Downloads ফোল্ডারে সেভ হয়েছে';
+
+  @override
+  String get openFile => 'খুলুন';
+
+  @override
+  String get reportFailed => 'রিপোর্ট সেভ করা যায়নি';
+
+  @override
+  String get reportTitle => 'LCC মাপের রিপোর্ট';
+
+  @override
+  String reportMade(String date) {
+    return 'তৈরি: $date';
+  }
+
+  @override
+  String get reportDate => 'তারিখ';
+
+  @override
+  String get reportBelow => 'সীমার নিচে';
+
+  @override
+  String get reportUrea => 'ইউরিয়া (কেজি)';
+
+  @override
+  String reportTotalUrea(String kg) {
+    return 'মোট ইউরিয়া: $kg কেজি';
+  }
+
+  @override
+  String get reportFooter => 'DLCC · BRRI/DAE এলসিসি নির্দেশিকা অনুযায়ী';
+
+  @override
+  String get historySpeech =>
+      'এখানে আপনার জমির আগের সব মাপ আছে। উপরের গ্রাফে প্রতিবারের গড় LCC দেখানো হয়েছে। দাগ দেওয়া লাইনের নিচে গেলে সার দিতে হয়। নিচে প্রতিটি মাপের তারিখ, গড় আর কত কেজি ইউরিয়া দিতে হয়েছে তা আছে। রিপোর্ট ডাউনলোড করুন চাপলে পুরো হিসাব ফোনে সেভ হবে।';
+
+  @override
+  String get reportAdvice => 'পরামর্শ';
 }
