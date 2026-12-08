@@ -11,11 +11,14 @@ import '../core/leaf_color.dart';
 /// [fw] x [fh] is the crop in sensor coordinates. With the usual 90/270
 /// sensors the on-screen horizontal guide is a vertical band, so the
 /// default is narrow and tall.
-Uint8List leafPhotoBmp(RgbImage src, {required int sensorOrientation, double fw = 0.45, double fh = 0.8}) {
+/// [crop] (in [src] pixels) overrides the centred [fw] x [fh] box.
+Uint8List leafPhotoBmp(RgbImage src,
+    {required int sensorOrientation, Roi? crop, double fw = 0.45, double fh = 0.8}) {
   final rotated = sensorOrientation % 180 != 0;
-  final roi = rotated
-      ? Roi.center(src.width, src.height, fw: fw, fh: fh)
-      : Roi.center(src.width, src.height, fw: fh, fh: fw);
+  final roi = crop ??
+      (rotated
+          ? Roi.center(src.width, src.height, fw: fw, fh: fh)
+          : Roi.center(src.width, src.height, fw: fh, fh: fw));
   final w = roi.w, h = roi.h;
   final outW = rotated ? h : w, outH = rotated ? w : h;
   final out = Uint8List(outW * outH * 3);

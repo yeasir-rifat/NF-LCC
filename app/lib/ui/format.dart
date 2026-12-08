@@ -97,4 +97,5 @@ String problemText(AppLocalizations t, LeafProblem p) => switch (p) {
       LeafProblem.dark => t.problemDark,
       LeafProblem.far => t.problemFar,
       LeafProblem.ambiguous => t.problemAmbiguous,
+      LeafProblem.blurry => t.problemBlurry,
     };

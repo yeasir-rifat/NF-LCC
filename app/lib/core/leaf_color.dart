@@ -28,6 +28,13 @@ class RgbImage {
   RgbImage(this.width, this.height, this.data) : assert(data.length == width * height * 3);
 }
 
+/// Grey image, one byte per pixel.
+class LumaImage {
+  final int width, height;
+  final Uint8List data;
+  const LumaImage(this.width, this.height, this.data);
+}
+
 class Roi {
   final int x, y, w, h;
   const Roi(this.x, this.y, this.w, this.h);

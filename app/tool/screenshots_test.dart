@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:dlcc/core/frame_quality.dart';
 import 'package:dlcc/core/leaf_color.dart';
 import 'package:dlcc/core/urea_advice.dart';
 import 'package:dlcc/main.dart';
@@ -151,19 +152,67 @@ Future<void> shoot(WidgetTester tester, String name, Widget Function(AppState) s
   });
 }
 
-Widget leafPreview() {
-  // Stand-in for the live camera: green leaf band across a darker field.
-  return const DecoratedBox(
-    decoration: BoxDecoration(
-      gradient: LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [Color(0xFF243B1E), Color(0xFF243B1E), Color(0xFF5E7A22), Color(0xFF6A8726),
-          Color(0xFF5E7A22), Color(0xFF2B4422), Color(0xFF2B4422)],
-        stops: [0, 0.38, 0.40, 0.5, 0.60, 0.62, 1],
-      ),
-    ),
-  );
+/// Stand-in for the live camera: a rice field with one leaf held upright
+/// through the middle, like the design photo.
+Widget leafPreview({bool bright = false}) => CustomPaint(painter: _FieldPainter(bright), size: Size.infinite);
+
+class _FieldPainter extends CustomPainter {
+  final bool bright;
+  _FieldPainter(this.bright);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF3B5A2A), Color(0xFF22381C), Color(0xFF1A2B16)],
+        ).createShader(Offset.zero & size),
+    );
+    // Background leaves, leaning both ways.
+    final rnd = math.Random(7);
+    for (var i = 0; i < 70; i++) {
+      final x = rnd.nextDouble() * w, y = h * (0.2 + rnd.nextDouble() * 0.9);
+      final len = h * (0.25 + rnd.nextDouble() * 0.35), lean = (rnd.nextDouble() - 0.5) * w * 0.5;
+      final g = 70 + rnd.nextInt(70);
+      _leaf(canvas, Offset(x, y), Offset(x + lean, y - len), 5 + rnd.nextDouble() * 5,
+          Color.fromARGB(255, (g * 0.55).round(), g, (g * 0.3).round()));
+    }
+    // The measured leaf, upright through the guide frame.
+    _leaf(canvas, Offset(w * 0.52, h * 1.02), Offset(w * 0.47, h * 0.08), w * 0.075,
+        bright ? const Color(0xFF8FAF3A) : const Color(0xFF5E7E24), midrib: true);
+    if (bright) {
+      // Sun glare on the leaf.
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(w * 0.5, h * 0.36), width: w * 0.26, height: h * 0.18),
+        Paint()
+          ..shader = const RadialGradient(colors: [Color(0xF2FFFFFA), Color(0x8CFFFDF0), Color(0x00FFFDF0)], stops: [0, 0.45, 1])
+              .createShader(Rect.fromCenter(center: Offset(w * 0.5, h * 0.36), width: w * 0.26, height: h * 0.18)),
+      );
+    }
+  }
+
+  void _leaf(Canvas c, Offset base, Offset tip, double width, Color color, {bool midrib = false}) {
+    final d = tip - base, n = Offset(-d.dy, d.dx) / d.distance;
+    final path = Path()
+      ..moveTo(base.dx - n.dx * width / 2, base.dy - n.dy * width / 2)
+      ..quadraticBezierTo(base.dx + d.dx * 0.6 - n.dx * width * 0.6, base.dy + d.dy * 0.6 - n.dy * width * 0.6, tip.dx, tip.dy)
+      ..quadraticBezierTo(base.dx + d.dx * 0.6 + n.dx * width * 0.6, base.dy + d.dy * 0.6 + n.dy * width * 0.6,
+          base.dx + n.dx * width / 2, base.dy + n.dy * width / 2)
+      ..close();
+    c.drawPath(path, Paint()..color = color);
+    if (midrib) {
+      c.drawLine(base, tip, Paint()
+        ..color = Color.lerp(color, Colors.white, 0.25)!
+        ..strokeWidth = 1.5);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_FieldPainter old) => old.bright != bright;
 }
 
 void main() {
@@ -199,15 +248,21 @@ void main() {
     await shoot(
       tester,
       '06_scan',
-      (_) => ScanScreen(previewOverride: leafPreview(), messageOverride: '৩ নম্বর পাতা নেওয়া হয়েছে: LCC ৩.৫'),
-      prepare: (s) => [3.0, 3.0, 3.5].forEach(s.addReading),
+      (_) => ScanScreen(previewOverride: leafPreview(), checkOverride: Check.ok, progressOverride: 0.35),
+      prepare: (s) => [3.0, 3.5, 3.0].forEach(s.addReading),
     );
     await shoot(
       tester,
       '07_scan_rescan',
-      (_) => ScanScreen(
-          previewOverride: leafPreview(), messageOverride: 'আলো বেশি — পাতাটি শরীরের ছায়ায় আনুন'),
-      prepare: (s) => [3.0, 3.0, 3.5, 3.0, 4.0].forEach(s.addReading),
+      (_) => ScanScreen(previewOverride: leafPreview(bright: true), checkOverride: Check.glare),
+      prepare: (s) => [3.0, 3.5, 3.0].forEach(s.addReading),
+    );
+    await shoot(
+      tester,
+      '07_scan_english',
+      (_) => ScanScreen(previewOverride: leafPreview(), checkOverride: Check.ok, progressOverride: 0.7),
+      prepare: (s) => [3.0, 3.5, 3.0].forEach(s.addReading),
+      locale: 'en',
     );
     await shoot(tester, '07_review', (_) => const ReviewScreen(), prepare: reviewShots);
     await shoot(tester, '07_review_done', (_) => const ReviewScreen(),

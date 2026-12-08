@@ -1156,6 +1156,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Here are the photos and readings of the ten leaves. Tap a photo to see it larger, or take it again. A leaf in a red dashed box could not be measured; take it again. When all leaves are done, tap See result.'**
   String get reviewSpeech;
+
+  /// No description provided for @problemBlurry.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo was blurred'**
+  String get problemBlurry;
+
+  /// No description provided for @camLeaves.
+  ///
+  /// In en, this message translates to:
+  /// **'/ 10 leaves'**
+  String get camLeaves;
+
+  /// No description provided for @camAim.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the middle of the leaf in the frame'**
+  String get camAim;
+
+  /// No description provided for @camTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get camTake;
+
+  /// No description provided for @camMeasuring.
+  ///
+  /// In en, this message translates to:
+  /// **'Measuring…'**
+  String get camMeasuring;
+
+  /// No description provided for @camHoldStill.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold still.'**
+  String get camHoldStill;
+
+  /// No description provided for @camOkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All good'**
+  String get camOkTitle;
+
+  /// No description provided for @camOkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Light, leaf and phone are right. Hold still.'**
+  String get camOkBody;
+
+  /// No description provided for @camNoLeafTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for the leaf'**
+  String get camNoLeafTitle;
+
+  /// No description provided for @camNoLeafBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring the middle of the leaf into the dashed box.'**
+  String get camNoLeafBody;
+
+  /// No description provided for @camSmallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf looks too small'**
+  String get camSmallTitle;
+
+  /// No description provided for @camSmallBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring the phone closer to the leaf.'**
+  String get camSmallBody;
+
+  /// No description provided for @camGlareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Too bright'**
+  String get camGlareTitle;
+
+  /// No description provided for @camGlareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn your back to the sun and keep the leaf in your shadow.'**
+  String get camGlareBody;
+
+  /// No description provided for @camDarkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Too dark'**
+  String get camDarkTitle;
+
+  /// No description provided for @camDarkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to an open spot; the shade should not be too deep.'**
+  String get camDarkBody;
+
+  /// No description provided for @camBlurTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture is blurred'**
+  String get camBlurTitle;
+
+  /// No description provided for @camBlurBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the phone a hand-span from the leaf and keep it still.'**
+  String get camBlurBody;
+
+  /// No description provided for @camMovingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone is moving'**
+  String get camMovingTitle;
+
+  /// No description provided for @camMovingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your hand still.'**
+  String get camMovingBody;
+
+  /// No description provided for @camColourTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour does not match'**
+  String get camColourTitle;
+
+  /// No description provided for @camColourBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the leaf is healthy and keep it in shade.'**
+  String get camColourBody;
+
+  /// No description provided for @camUnsureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour not clear'**
+  String get camUnsureTitle;
+
+  /// No description provided for @camUnsureBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold still a moment; it will check again.'**
+  String get camUnsureBody;
+
+  /// No description provided for @camNextTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the next plant'**
+  String get camNextTitle;
+
+  /// No description provided for @camNextBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring the top leaf of the next plant into the frame.'**
+  String get camNextBody;
+
+  /// No description provided for @camGotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf {n} taken'**
+  String camGotTitle(String n);
+
+  /// No description provided for @camGotBody.
+  ///
+  /// In en, this message translates to:
+  /// **'LCC {v}. Go to the next plant.'**
+  String camGotBody(String v);
+
+  /// No description provided for @camFailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf {n} not measured'**
+  String camFailTitle(String n);
+
+  /// No description provided for @camFailBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason}. You can retake it from the review.'**
+  String camFailBody(String reason);
+
+  /// No description provided for @camAutoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes itself; you can also tap'**
+  String get camAutoHint;
+
+  /// No description provided for @camFixLightHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes itself once the light is right'**
+  String get camFixLightHint;
+
+  /// No description provided for @camFixHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes itself once this is fixed'**
+  String get camFixHint;
+
+  /// No description provided for @camSeeReview.
+  ///
+  /// In en, this message translates to:
+  /// **'See review →'**
+  String get camSeeReview;
+
+  /// No description provided for @tagGlare.
+  ///
+  /// In en, this message translates to:
+  /// **'Glare'**
+  String get tagGlare;
+
+  /// No description provided for @tagDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get tagDark;
+
+  /// No description provided for @tagBlur.
+  ///
+  /// In en, this message translates to:
+  /// **'Blurred'**
+  String get tagBlur;
+
+  /// No description provided for @tagMoving.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving'**
+  String get tagMoving;
+
+  /// No description provided for @tagFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Too far'**
+  String get tagFar;
+
+  /// No description provided for @tagColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get tagColour;
+
+  /// No description provided for @camGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide'**
+  String get camGuide;
+
+  /// No description provided for @camVoiceOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice guidance on'**
+  String get camVoiceOn;
+
+  /// No description provided for @camVoiceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice guidance off'**
+  String get camVoiceOff;
+
+  /// No description provided for @camStopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop measuring?'**
+  String get camStopTitle;
+
+  /// No description provided for @camStopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The leaves taken so far will be lost.'**
+  String get camStopBody;
+
+  /// No description provided for @camStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get camStop;
+
+  /// No description provided for @camContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get camContinue;
+
+  /// No description provided for @camStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting camera…'**
+  String get camStarting;
+
+  /// No description provided for @camRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get camRetry;
+
+  /// No description provided for @okGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get okGotIt;
+
+  /// No description provided for @continueMeasuring.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue measuring'**
+  String get continueMeasuring;
+
+  /// No description provided for @notTakenYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not taken yet'**
+  String get notTakenYet;
 }
 
 class _AppLocalizationsDelegate

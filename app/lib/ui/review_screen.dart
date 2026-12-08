@@ -30,7 +30,8 @@ class ReviewScreen extends StatelessWidget {
     final thr = f == null ? 3.5 : threshold[f.method]!;
     final shots = s.shots;
     final okCount = shots.where((x) => x != null && x.ok).length;
-    final redo = shots.indexWhere((x) => x == null || !x.ok);
+    final redo = shots.indexWhere((x) => x != null && !x.ok); // first failed leaf
+    final missing = shots.any((x) => x == null); // opened from the camera mid-way
 
     return Theme(
       data: dlccLightTheme(),
@@ -65,15 +66,21 @@ class ReviewScreen extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 10, 20, 8),
                 child: Column(children: [
-                  redo < 0
-                      ? DlPrimaryButton(
-                          icon: Icons.task_alt, label: t.seeResult, onTap: () => _seeResult(context))
-                      : DlPrimaryButton(
-                          icon: Icons.photo_camera_outlined,
-                          label: t.retakeLeaf(digits(context, '${redo + 1}')),
-                          onTap: () => Navigator.pop(context, redo),
-                        ),
                   if (redo >= 0)
+                    DlPrimaryButton(
+                      icon: Icons.photo_camera_outlined,
+                      label: t.retakeLeaf(digits(context, '${redo + 1}')),
+                      onTap: () => Navigator.pop(context, redo),
+                    )
+                  else if (missing)
+                    DlPrimaryButton(
+                      icon: Icons.photo_camera_outlined,
+                      label: t.continueMeasuring,
+                      onTap: () => Navigator.pop(context),
+                    )
+                  else
+                    DlPrimaryButton(icon: Icons.task_alt, label: t.seeResult, onTap: () => _seeResult(context)),
+                  if (redo >= 0 || missing)
                     SizedBox(
                       height: 40,
                       child: Center(
@@ -163,7 +170,9 @@ class _LeafTile extends StatelessWidget {
     final t = AppLocalizations.of(context);
     final x = shot;
     final ok = x != null && x.ok;
+    final missing = x == null;
     final r = BorderRadius.circular(Dl.rLeafCard);
+    final ink = missing ? Dl.muted : Dl.errorInk;
 
     final content = Padding(
       padding: const EdgeInsets.fromLTRB(8, 8, 10, 8),
@@ -198,11 +207,11 @@ class _LeafTile extends StatelessWidget {
                 ])
               : Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(t.leafN(digits(context, '${index + 1}')),
-                      style: dlTs(11, 14, weight: FontWeight.w700, color: Dl.errorInk)),
-                  Text(t.retake,
-                      maxLines: 1,
+                      style: dlTs(11, 14, weight: FontWeight.w700, color: ink)),
+                  Text(missing ? t.notTakenYet : t.retake,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: dlTs(16, 22, weight: FontWeight.w700, color: Dl.errorInk)),
+                      style: dlTs(missing ? 14 : 16, missing ? 18 : 22, weight: FontWeight.w700, color: ink)),
                   if (x?.problem != null)
                     Text(problemText(t, x!.problem!),
                         maxLines: 2,
@@ -216,16 +225,19 @@ class _LeafTile extends StatelessWidget {
     return Semantics(
       button: true,
       child: Material(
-        color: ok ? Dl.surface : Dl.errorSoft,
+        color: ok ? Dl.surface : (missing ? Dl.ground : Dl.errorSoft),
         shape: ok ? RoundedRectangleBorder(borderRadius: r, side: const BorderSide(color: Dl.line)) : RoundedRectangleBorder(borderRadius: r),
         elevation: 0,
         child: InkWell(
           borderRadius: r,
-          onTap: () => _showLeaf(context, index, x, threshold),
+          onTap: missing ? null : () => _showLeaf(context, index, x, threshold),
           // At least the design's 74; taller with large system text.
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 74),
-            child: ok ? content : CustomPaint(foregroundPainter: _DashedBorder(Dl.error, Dl.rLeafCard), child: content),
+            child: ok
+                ? content
+                : CustomPaint(
+                    foregroundPainter: _DashedBorder(missing ? Dl.line : Dl.error, Dl.rLeafCard), child: content),
           ),
         ),
       ),
@@ -251,7 +263,9 @@ class _Photo extends StatelessWidget {
     } else {
       base = ColoredBox(
         color: Dl.surface,
-        child: Icon(Icons.sync, color: Dl.errorInk, size: big ? 48 : 22),
+        child: x == null
+            ? Icon(Icons.photo_camera_outlined, color: Dl.muted, size: big ? 48 : 22)
+            : Icon(Icons.sync, color: Dl.errorInk, size: big ? 48 : 22),
       );
     }
     if (big || !ok || x.photo == null) return base;

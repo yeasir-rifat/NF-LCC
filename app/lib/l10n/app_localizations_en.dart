@@ -615,4 +615,173 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reviewSpeech =>
       'Here are the photos and readings of the ten leaves. Tap a photo to see it larger, or take it again. A leaf in a red dashed box could not be measured; take it again. When all leaves are done, tap See result.';
+
+  @override
+  String get problemBlurry => 'Photo was blurred';
+
+  @override
+  String get camLeaves => '/ 10 leaves';
+
+  @override
+  String get camAim => 'Keep the middle of the leaf in the frame';
+
+  @override
+  String get camTake => 'Take photo';
+
+  @override
+  String get camMeasuring => 'Measuring…';
+
+  @override
+  String get camHoldStill => 'Hold still.';
+
+  @override
+  String get camOkTitle => 'All good';
+
+  @override
+  String get camOkBody => 'Light, leaf and phone are right. Hold still.';
+
+  @override
+  String get camNoLeafTitle => 'Looking for the leaf';
+
+  @override
+  String get camNoLeafBody =>
+      'Bring the middle of the leaf into the dashed box.';
+
+  @override
+  String get camSmallTitle => 'Leaf looks too small';
+
+  @override
+  String get camSmallBody => 'Bring the phone closer to the leaf.';
+
+  @override
+  String get camGlareTitle => 'Too bright';
+
+  @override
+  String get camGlareBody =>
+      'Turn your back to the sun and keep the leaf in your shadow.';
+
+  @override
+  String get camDarkTitle => 'Too dark';
+
+  @override
+  String get camDarkBody =>
+      'Move to an open spot; the shade should not be too deep.';
+
+  @override
+  String get camBlurTitle => 'Picture is blurred';
+
+  @override
+  String get camBlurBody =>
+      'Hold the phone a hand-span from the leaf and keep it still.';
+
+  @override
+  String get camMovingTitle => 'Phone is moving';
+
+  @override
+  String get camMovingBody => 'Keep your hand still.';
+
+  @override
+  String get camColourTitle => 'Colour does not match';
+
+  @override
+  String get camColourBody => 'Check the leaf is healthy and keep it in shade.';
+
+  @override
+  String get camUnsureTitle => 'Colour not clear';
+
+  @override
+  String get camUnsureBody => 'Hold still a moment; it will check again.';
+
+  @override
+  String get camNextTitle => 'Go to the next plant';
+
+  @override
+  String get camNextBody =>
+      'Bring the top leaf of the next plant into the frame.';
+
+  @override
+  String camGotTitle(String n) {
+    return 'Leaf $n taken';
+  }
+
+  @override
+  String camGotBody(String v) {
+    return 'LCC $v. Go to the next plant.';
+  }
+
+  @override
+  String camFailTitle(String n) {
+    return 'Leaf $n not measured';
+  }
+
+  @override
+  String camFailBody(String reason) {
+    return '$reason. You can retake it from the review.';
+  }
+
+  @override
+  String get camAutoHint => 'Takes itself; you can also tap';
+
+  @override
+  String get camFixLightHint => 'Takes itself once the light is right';
+
+  @override
+  String get camFixHint => 'Takes itself once this is fixed';
+
+  @override
+  String get camSeeReview => 'See review →';
+
+  @override
+  String get tagGlare => 'Glare';
+
+  @override
+  String get tagDark => 'Dark';
+
+  @override
+  String get tagBlur => 'Blurred';
+
+  @override
+  String get tagMoving => 'Moving';
+
+  @override
+  String get tagFar => 'Too far';
+
+  @override
+  String get tagColour => 'Colour';
+
+  @override
+  String get camGuide => 'Guide';
+
+  @override
+  String get camVoiceOn => 'Voice guidance on';
+
+  @override
+  String get camVoiceOff => 'Voice guidance off';
+
+  @override
+  String get camStopTitle => 'Stop measuring?';
+
+  @override
+  String get camStopBody => 'The leaves taken so far will be lost.';
+
+  @override
+  String get camStop => 'Stop';
+
+  @override
+  String get camContinue => 'Continue';
+
+  @override
+  String get camStarting => 'Starting camera…';
+
+  @override
+  String get camRetry => 'Try again';
+
+  @override
+  String get okGotIt => 'OK';
+
+  @override
+  String get continueMeasuring => 'Continue measuring';
+
+  @override
+  String get notTakenYet => 'Not taken yet';
 }

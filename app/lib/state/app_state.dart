@@ -34,7 +34,7 @@ class Session {
 }
 
 /// Why a leaf could not be measured; it is marked for a retake.
-enum LeafProblem { leafSmall, glare, dark, far, ambiguous }
+enum LeafProblem { leafSmall, glare, dark, far, ambiguous, blurry }
 
 /// One leaf of the current measurement: an LCC value, or a [problem].
 /// [photo] is a small BMP kept in memory only, for the review screen.

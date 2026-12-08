@@ -614,4 +614,168 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get reviewSpeech =>
       'এখানে দশটি পাতার ছবি আর মাপ আছে। কোনো ছবিতে ট্যাপ করলে বড় করে দেখা যাবে, চাইলে আবার তুলতে পারবেন। লাল দাগের ঘরের পাতা মাপা যায়নি, সেটা আবার তুলুন। সব পাতা ঠিক হলে ফলাফল দেখুন চাপুন।';
+
+  @override
+  String get problemBlurry => 'ছবি ঝাপসা হয়েছে';
+
+  @override
+  String get camLeaves => '/ ১০ পাতা';
+
+  @override
+  String get camAim => 'পাতার মাঝখান ফ্রেমে রাখুন';
+
+  @override
+  String get camTake => 'ছবি তুলুন';
+
+  @override
+  String get camMeasuring => 'মাপা হচ্ছে…';
+
+  @override
+  String get camHoldStill => 'স্থির রাখুন।';
+
+  @override
+  String get camOkTitle => 'সব ঠিক আছে';
+
+  @override
+  String get camOkBody => 'আলো, পাতা আর ফোন ঠিক আছে। স্থির রাখুন।';
+
+  @override
+  String get camNoLeafTitle => 'পাতা খুঁজছি';
+
+  @override
+  String get camNoLeafBody => 'পাতার মাঝখান দাগ দেওয়া ঘরে আনুন।';
+
+  @override
+  String get camSmallTitle => 'পাতা ছোট দেখাচ্ছে';
+
+  @override
+  String get camSmallBody => 'ফোন পাতার আরও কাছে আনুন।';
+
+  @override
+  String get camGlareTitle => 'আলো বেশি';
+
+  @override
+  String get camGlareBody => 'রোদের দিকে পিঠ দিন, পাতা শরীরের ছায়ায় আনুন।';
+
+  @override
+  String get camDarkTitle => 'আলো কম';
+
+  @override
+  String get camDarkBody => 'খোলা জায়গায় যান, ছায়া যেন খুব গাঢ় না হয়।';
+
+  @override
+  String get camBlurTitle => 'ছবি ঝাপসা';
+
+  @override
+  String get camBlurBody => 'ফোন পাতা থেকে এক বিঘত দূরে রেখে স্থির রাখুন।';
+
+  @override
+  String get camMovingTitle => 'ফোন নড়ছে';
+
+  @override
+  String get camMovingBody => 'হাত স্থির রাখুন।';
+
+  @override
+  String get camColourTitle => 'রং মিলছে না';
+
+  @override
+  String get camColourBody => 'পাতাটি সুস্থ কিনা দেখুন, পাতা ছায়ায় রাখুন।';
+
+  @override
+  String get camUnsureTitle => 'রং পরিষ্কার নয়';
+
+  @override
+  String get camUnsureBody => 'একটু স্থির রাখুন, নিজে থেকেই আবার দেখবে।';
+
+  @override
+  String get camNextTitle => 'পরের গাছের পাতা ধরুন';
+
+  @override
+  String get camNextBody => 'পরের গাছের সবচেয়ে উপরের পাতা ফ্রেমে আনুন।';
+
+  @override
+  String camGotTitle(String n) {
+    return 'পাতা $n নেওয়া হয়েছে';
+  }
+
+  @override
+  String camGotBody(String v) {
+    return 'LCC $v। পরের গাছের পাতা ধরুন।';
+  }
+
+  @override
+  String camFailTitle(String n) {
+    return 'পাতা $n মাপা যায়নি';
+  }
+
+  @override
+  String camFailBody(String reason) {
+    return '$reason। পরে রিভিউতে আবার তুলবেন।';
+  }
+
+  @override
+  String get camAutoHint => 'নিজে থেকেই উঠবে, চাইলে নিজেও তুলুন';
+
+  @override
+  String get camFixLightHint => 'আলো ঠিক হলে নিজে থেকেই উঠবে';
+
+  @override
+  String get camFixHint => 'ঠিক হলে নিজে থেকেই উঠবে';
+
+  @override
+  String get camSeeReview => 'রিভিউ দেখুন →';
+
+  @override
+  String get tagGlare => 'ঝলক';
+
+  @override
+  String get tagDark => 'অন্ধকার';
+
+  @override
+  String get tagBlur => 'ঝাপসা';
+
+  @override
+  String get tagMoving => 'নড়ছে';
+
+  @override
+  String get tagFar => 'দূরে';
+
+  @override
+  String get tagColour => 'রং';
+
+  @override
+  String get camGuide => 'নির্দেশনা';
+
+  @override
+  String get camVoiceOn => 'কথা বলে সাহায্য চালু';
+
+  @override
+  String get camVoiceOff => 'কথা বলে সাহায্য বন্ধ';
+
+  @override
+  String get camStopTitle => 'মাপা বন্ধ করবেন?';
+
+  @override
+  String get camStopBody => 'এখন পর্যন্ত নেওয়া পাতাগুলো মুছে যাবে।';
+
+  @override
+  String get camStop => 'বন্ধ করুন';
+
+  @override
+  String get camContinue => 'চালিয়ে যান';
+
+  @override
+  String get camStarting => 'ক্যামেরা চালু হচ্ছে…';
+
+  @override
+  String get camRetry => 'আবার চেষ্টা করুন';
+
+  @override
+  String get okGotIt => 'ঠিক আছে';
+
+  @override
+  String get continueMeasuring => 'মাপা চালিয়ে যান';
+
+  @override
+  String get notTakenYet => 'এখনো তোলা হয়নি';
 }

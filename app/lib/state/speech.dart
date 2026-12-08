@@ -66,6 +66,28 @@ class Speech {
     }
   }
 
+  /// Reads [text] aloud, cutting off anything still being read
+  /// (live guidance on the camera screen).
+  Future<SpeakResult> say(String text, {required bool bangla}) async {
+    try {
+      final t = _engine();
+      final lang = await _pickLanguage(t, bangla);
+      if (lang == null) return SpeakResult.noVoice;
+      if (speaking.value) await t.stop();
+      await t.setLanguage(lang);
+      await t.setSpeechRate(0.5);
+      speaking.value = true;
+      await t.speak(text);
+      return SpeakResult.started;
+    } on MissingPluginException {
+      speaking.value = false;
+      return SpeakResult.unavailable;
+    } on PlatformException {
+      speaking.value = false;
+      return SpeakResult.unavailable;
+    }
+  }
+
   Future<void> stop() async {
     speaking.value = false;
     try {
