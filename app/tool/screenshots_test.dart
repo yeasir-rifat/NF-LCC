@@ -156,6 +156,15 @@ void main() {
     await shoot(tester, '08_result_urea', (_) => ResultScreen(advice: apply));
     await shoot(
       tester,
+      '08_result_ok',
+      (_) => ResultScreen(
+        advice: UreaAdvice(AdviceStatus.noUrea, 0, 2, 3.5, today.add(const Duration(days: 5)), 38),
+        readings: const [4.0, 4.0, 3.0, 4.0, 3.5, 4.0, 3.0, 4.5, 4.0, 3.5],
+        date: today,
+      ),
+    );
+    await shoot(
+      tester,
       '09_result_too_early',
       (_) => ResultScreen(
           advice: UreaAdvice(AdviceStatus.tooEarly, 0, 0, 3.5, today.add(const Duration(days: 6)), 15)),

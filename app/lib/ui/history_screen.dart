@@ -353,10 +353,6 @@ class _RecordCard extends StatelessWidget {
   final double threshold;
   const _RecordCard({required this.session, required this.threshold});
 
-  // LCC panel colours used on the history cards (design).
-  static const _panels = [Color(0xFF697A1A), Color(0xFF4C5C1E), Color(0xFF35411C), Color(0xFF1E2716)];
-  static double _pos(double v) => ((v - 2 + 0.5) / 4).clamp(0.0, 1.0);
-
   void _open(BuildContext context) {
     final s = AppScope.of(context);
     final f = s.field;
@@ -368,6 +364,7 @@ class _RecordCard extends StatelessWidget {
         builder: (_) => ResultScreen(
           advice: UreaAdvice(session.status, session.ureaKg, below, threshold, session.nextMeasure, dap),
           readings: session.readings,
+          date: session.date,
         ),
       ),
     );
@@ -426,44 +423,7 @@ class _RecordCard extends StatelessWidget {
                   ],
                 ]),
                 const SizedBox(height: 8),
-                LayoutBuilder(builder: (context, c) {
-                  final w = c.maxWidth;
-                  return SizedBox(
-                    height: 14,
-                    child: Stack(clipBehavior: Clip.none, children: [
-                      Positioned(
-                        left: 0,
-                        right: 0,
-                        top: 4,
-                        height: 6,
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(3),
-                          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                            for (var i = 0; i < 4; i++) ...[
-                              if (i > 0) const SizedBox(width: 2),
-                              Expanded(child: ColoredBox(color: _panels[i])),
-                            ],
-                          ]),
-                        ),
-                      ),
-                      Positioned(
-                        left: _pos(threshold) * w,
-                        top: 1,
-                        width: 1,
-                        height: 12,
-                        child: CustomPaint(painter: _VDash(Dl.act)),
-                      ),
-                      Positioned(
-                        left: _pos(s.average) * w - 0.75,
-                        top: 0,
-                        width: 1.5,
-                        height: 14,
-                        child: DecoratedBox(
-                            decoration: BoxDecoration(color: Dl.ink, borderRadius: BorderRadius.circular(1))),
-                      ),
-                    ]),
-                  );
-                }),
+                LccMiniBar(value: s.average, threshold: threshold),
               ]),
             ),
             const SizedBox(width: 10),
@@ -483,22 +443,4 @@ class _RecordCard extends StatelessWidget {
       ),
     );
   }
-}
-
-class _VDash extends CustomPainter {
-  final Color color;
-  _VDash(this.color);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final p = Paint()
-      ..color = color
-      ..strokeWidth = 1;
-    for (double y = 0; y < size.height; y += 4) {
-      canvas.drawLine(Offset(0.5, y), Offset(0.5, math.min(y + 2, size.height)), p);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_VDash old) => old.color != color;
 }

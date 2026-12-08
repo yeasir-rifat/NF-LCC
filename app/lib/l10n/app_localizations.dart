@@ -856,6 +856,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Advice'**
   String get reportAdvice;
+
+  /// No description provided for @resultNeedUrea.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply urea'**
+  String get resultNeedUrea;
+
+  /// No description provided for @resultNeedUreaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Nitrogen is low, top-dress today'**
+  String get resultNeedUreaSub;
+
+  /// No description provided for @resultOkSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf colour is fine, enough nitrogen'**
+  String get resultOkSub;
+
+  /// No description provided for @resultBootingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'LCC is not used after booting'**
+  String get resultBootingSub;
+
+  /// No description provided for @badgeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get badgeToday;
+
+  /// No description provided for @badgeOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get badgeOk;
+
+  /// No description provided for @ureaNeededLine.
+  ///
+  /// In en, this message translates to:
+  /// **'of urea needed'**
+  String get ureaNeededLine;
+
+  /// No description provided for @ureaNotNeededLine.
+  ///
+  /// In en, this message translates to:
+  /// **'no urea needed'**
+  String get ureaNotNeededLine;
+
+  /// No description provided for @statArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Field'**
+  String get statArea;
+
+  /// No description provided for @statPerDecimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Per decimal'**
+  String get statPerDecimal;
+
+  /// No description provided for @gramsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{g} g'**
+  String gramsValue(String g);
+
+  /// No description provided for @statRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule'**
+  String get statRule;
+
+  /// No description provided for @leavesBelowLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'leaves below limit'**
+  String get leavesBelowLimit;
+
+  /// No description provided for @ureaFromCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Urea at {n}'**
+  String ureaFromCount(String n);
+
+  /// No description provided for @nextReadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next reading'**
+  String get nextReadingLabel;
+
+  /// No description provided for @inDays.
+  ///
+  /// In en, this message translates to:
+  /// **'In {n} days'**
+  String inDays(String n);
+
+  /// No description provided for @whatToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'What to do now'**
+  String get whatToDo;
+
+  /// No description provided for @stepWeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the weeds first'**
+  String get stepWeed;
+
+  /// No description provided for @stepSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread evenly over shallow water'**
+  String get stepSpread;
+
+  /// No description provided for @stepRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Not just before heavy rain, it washes away'**
+  String get stepRain;
+
+  /// No description provided for @stepNoUrea.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not apply urea now'**
+  String get stepNoUrea;
+
+  /// No description provided for @stepCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Look after water and weeds as usual'**
+  String get stepCare;
+
+  /// No description provided for @stepRemeasure.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure again in {n} days'**
+  String stepRemeasure(String n);
+
+  /// No description provided for @resultTrialNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Test version: LCC colours are not yet lab-measured. Consult your agriculture office before applying fertilizer.'**
+  String get resultTrialNote;
+
+  /// No description provided for @resultSpeechUrea.
+  ///
+  /// In en, this message translates to:
+  /// **'Result: apply urea. Apply {kg} kilograms of urea today. {n} of 10 leaves are below the limit. Clear the weeds and spread it evenly over shallow water. Do not apply just before heavy rain. Next reading {date}.'**
+  String resultSpeechUrea(String kg, String n, String date);
+
+  /// No description provided for @resultSpeechOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Result: no urea needed now. The leaf colour is fine. {n} of 10 leaves are below the limit. Do not apply urea now. Measure again on {date}.'**
+  String resultSpeechOk(String n, String date);
 }
 
 class _AppLocalizationsDelegate

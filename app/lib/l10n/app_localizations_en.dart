@@ -435,4 +435,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportAdvice => 'Advice';
+
+  @override
+  String get resultNeedUrea => 'Apply urea';
+
+  @override
+  String get resultNeedUreaSub => 'Nitrogen is low, top-dress today';
+
+  @override
+  String get resultOkSub => 'Leaf colour is fine, enough nitrogen';
+
+  @override
+  String get resultBootingSub => 'LCC is not used after booting';
+
+  @override
+  String get badgeToday => 'Today';
+
+  @override
+  String get badgeOk => 'OK';
+
+  @override
+  String get ureaNeededLine => 'of urea needed';
+
+  @override
+  String get ureaNotNeededLine => 'no urea needed';
+
+  @override
+  String get statArea => 'Field';
+
+  @override
+  String get statPerDecimal => 'Per decimal';
+
+  @override
+  String gramsValue(String g) {
+    return '$g g';
+  }
+
+  @override
+  String get statRule => 'Rule';
+
+  @override
+  String get leavesBelowLimit => 'leaves below limit';
+
+  @override
+  String ureaFromCount(String n) {
+    return 'Urea at $n';
+  }
+
+  @override
+  String get nextReadingLabel => 'Next reading';
+
+  @override
+  String inDays(String n) {
+    return 'In $n days';
+  }
+
+  @override
+  String get whatToDo => 'What to do now';
+
+  @override
+  String get stepWeed => 'Clear the weeds first';
+
+  @override
+  String get stepSpread => 'Spread evenly over shallow water';
+
+  @override
+  String get stepRain => 'Not just before heavy rain, it washes away';
+
+  @override
+  String get stepNoUrea => 'Do not apply urea now';
+
+  @override
+  String get stepCare => 'Look after water and weeds as usual';
+
+  @override
+  String stepRemeasure(String n) {
+    return 'Measure again in $n days';
+  }
+
+  @override
+  String get resultTrialNote =>
+      'Test version: LCC colours are not yet lab-measured. Consult your agriculture office before applying fertilizer.';
+
+  @override
+  String resultSpeechUrea(String kg, String n, String date) {
+    return 'Result: apply urea. Apply $kg kilograms of urea today. $n of 10 leaves are below the limit. Clear the weeds and spread it evenly over shallow water. Do not apply just before heavy rain. Next reading $date.';
+  }
+
+  @override
+  String resultSpeechOk(String n, String date) {
+    return 'Result: no urea needed now. The leaf colour is fine. $n of 10 leaves are below the limit. Do not apply urea now. Measure again on $date.';
+  }
 }

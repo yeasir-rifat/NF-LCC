@@ -208,3 +208,77 @@ class DlPrimaryButton extends StatelessWidget {
     );
   }
 }
+
+/// Small LCC scale (four olive panels) with a dashed limit mark and a
+/// marker at [value]. Panels sit at LCC 2..5, so the bar spans 1.5..5.5.
+class LccMiniBar extends StatelessWidget {
+  final double value;
+  final double threshold;
+  const LccMiniBar({super.key, required this.value, required this.threshold});
+
+  // LCC panel colours used on the history and result cards (design).
+  static const panels = [Color(0xFF697A1A), Color(0xFF4C5C1E), Color(0xFF35411C), Color(0xFF1E2716)];
+  static double _pos(double v) => ((v - 1.5) / 4).clamp(0.0, 1.0);
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) {
+        final w = c.maxWidth;
+        return SizedBox(
+          height: 14,
+          child: Stack(clipBehavior: Clip.none, children: [
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 4,
+              height: 6,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(3),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  for (var i = 0; i < 4; i++) ...[
+                    if (i > 0) const SizedBox(width: 2),
+                    Expanded(child: ColoredBox(color: panels[i])),
+                  ],
+                ]),
+              ),
+            ),
+            Positioned(
+              left: _pos(threshold) * w,
+              top: 1,
+              width: 1,
+              height: 12,
+              child: const CustomPaint(painter: _VDash(Dl.act)),
+            ),
+            Positioned(
+              left: _pos(value) * w - 0.75,
+              top: 0,
+              width: 1.5,
+              height: 14,
+              child: DecoratedBox(
+                  decoration: BoxDecoration(
+                color: Dl.ink,
+                borderRadius: BorderRadius.circular(1),
+                boxShadow: const [BoxShadow(color: Colors.white, spreadRadius: 1)],
+              )),
+            ),
+          ]),
+        );
+      });
+}
+
+class _VDash extends CustomPainter {
+  final Color color;
+  const _VDash(this.color);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = color
+      ..strokeWidth = 1;
+    for (double y = 0; y < size.height; y += 4) {
+      canvas.drawLine(Offset(0.5, y), Offset(0.5, y + 2 > size.height ? size.height : y + 2), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_VDash old) => old.color != color;
+}

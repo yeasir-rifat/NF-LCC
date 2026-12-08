@@ -434,4 +434,95 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get reportAdvice => 'পরামর্শ';
+
+  @override
+  String get resultNeedUrea => 'সার দিতে হবে';
+
+  @override
+  String get resultNeedUreaSub => 'নাইট্রোজেন কম, তাই আজই উপরি প্রয়োগ';
+
+  @override
+  String get resultOkSub => 'পাতার রং ঠিক আছে, নাইট্রোজেন যথেষ্ট';
+
+  @override
+  String get resultBootingSub => 'থোড় আসার পর LCC দিয়ে মাপা হয় না';
+
+  @override
+  String get badgeToday => 'আজই';
+
+  @override
+  String get badgeOk => 'ঠিক আছে';
+
+  @override
+  String get ureaNeededLine => 'ইউরিয়া সার লাগবে';
+
+  @override
+  String get ureaNotNeededLine => 'ইউরিয়া লাগবে না';
+
+  @override
+  String get statArea => 'জমি';
+
+  @override
+  String get statPerDecimal => 'প্রতি শতাংশে';
+
+  @override
+  String gramsValue(String g) {
+    return '$g গ্রাম';
+  }
+
+  @override
+  String get statRule => 'নিয়ম';
+
+  @override
+  String get leavesBelowLimit => 'পাতা সীমার নিচে';
+
+  @override
+  String ureaFromCount(String n) {
+    return '$nটি হলেই সার';
+  }
+
+  @override
+  String get nextReadingLabel => 'পরের মাপ';
+
+  @override
+  String inDays(String n) {
+    return '$n দিন পর';
+  }
+
+  @override
+  String get whatToDo => 'এখন কী করবেন';
+
+  @override
+  String get stepWeed => 'আগাছা পরিষ্কার করে নিন';
+
+  @override
+  String get stepSpread => 'ছিপছিপে পানিতে সমানভাবে ছিটান';
+
+  @override
+  String get stepRain => 'ভারী বৃষ্টির ঠিক আগে দেবেন না, ধুয়ে যাবে';
+
+  @override
+  String get stepNoUrea => 'এখন ইউরিয়া দেবেন না';
+
+  @override
+  String get stepCare => 'পানি ও আগাছা স্বাভাবিকভাবে দেখাশোনা করুন';
+
+  @override
+  String stepRemeasure(String n) {
+    return '$n দিন পর আবার মাপুন';
+  }
+
+  @override
+  String get resultTrialNote =>
+      'পরীক্ষামূলক: LCC রং এখনো ল্যাবে মাপা হয়নি। সার দেওয়ার আগে কৃষি অফিসের পরামর্শ নিন।';
+
+  @override
+  String resultSpeechUrea(String kg, String n, String date) {
+    return 'ফলাফল: সার দিতে হবে। আজই $kg কেজি ইউরিয়া সার দিন। দশটির মধ্যে $nটি পাতা সীমার নিচে। আগাছা পরিষ্কার করে ছিপছিপে পানিতে সমানভাবে ছিটান। ভারী বৃষ্টির ঠিক আগে দেবেন না। পরের মাপ $date।';
+  }
+
+  @override
+  String resultSpeechOk(String n, String date) {
+    return 'ফলাফল: এখন সার লাগবে না। পাতার রং ঠিক আছে। দশটির মধ্যে $nটি পাতা সীমার নিচে। এখন ইউরিয়া দেবেন না। $date আবার মাপুন।';
+  }
 }
