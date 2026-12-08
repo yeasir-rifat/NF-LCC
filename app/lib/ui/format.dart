@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../core/urea_advice.dart';
 import '../l10n/app_localizations.dart';
+import '../state/app_state.dart';
 
 const _bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
 
@@ -88,3 +89,12 @@ String monthShort(BuildContext c, DateTime d) =>
 
 /// "৭ ডিসে" / "7 Dec".
 String dayMonthShort(BuildContext c, DateTime d) => '${digits(c, '${d.day}')} ${monthShort(c, d)}';
+
+/// Short reason a leaf has to be retaken.
+String problemText(AppLocalizations t, LeafProblem p) => switch (p) {
+      LeafProblem.leafSmall => t.problemSmall,
+      LeafProblem.glare => t.problemGlare,
+      LeafProblem.dark => t.problemDark,
+      LeafProblem.far => t.problemFar,
+      LeafProblem.ambiguous => t.problemAmbiguous,
+    };

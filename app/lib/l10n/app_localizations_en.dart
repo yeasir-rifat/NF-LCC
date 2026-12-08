@@ -526,4 +526,93 @@ class AppLocalizationsEn extends AppLocalizations {
   String resultSpeechOk(String n, String date) {
     return 'Result: no urea needed now. The leaf colour is fine. $n of 10 leaves are below the limit. Do not apply urea now. Measure again on $date.';
   }
+
+  @override
+  String get reviewTitle => 'Check the leaves';
+
+  @override
+  String reviewIntro(String n) {
+    return '$n leaves measured. Tap any photo to see it larger or take it again.';
+  }
+
+  @override
+  String leafN(String n) {
+    return 'Leaf $n';
+  }
+
+  @override
+  String get tagLow => 'Low';
+
+  @override
+  String get tagOk => 'OK';
+
+  @override
+  String get retake => 'Retake';
+
+  @override
+  String retakeLeaf(String n) {
+    return 'Retake leaf $n';
+  }
+
+  @override
+  String get problemSmall => 'Leaf looked too small';
+
+  @override
+  String get problemGlare => 'Too bright';
+
+  @override
+  String get problemDark => 'Too dark';
+
+  @override
+  String get problemFar => 'Colour did not match';
+
+  @override
+  String get problemAmbiguous => 'Result not certain';
+
+  @override
+  String get mayNeedUrea => 'Urea may be needed';
+
+  @override
+  String get likelyNoUrea => 'Urea may not be needed';
+
+  @override
+  String legendBelowN(String n) {
+    return 'Below $n';
+  }
+
+  @override
+  String legendOkN(String n) {
+    return 'OK $n';
+  }
+
+  @override
+  String legendLeftN(String n) {
+    return 'Left $n';
+  }
+
+  @override
+  String get seeResult => 'See result';
+
+  @override
+  String get resultAfterAll => 'The result opens when all 10 are done';
+
+  @override
+  String leafFailedNext(String n, String reason) {
+    return 'Leaf $n could not be measured: $reason. You can retake it later.';
+  }
+
+  @override
+  String get checkLeaves => 'Check the leaves';
+
+  @override
+  String retakingLeaf(String n) {
+    return 'Retaking leaf $n';
+  }
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get reviewSpeech =>
+      'Here are the photos and readings of the ten leaves. Tap a photo to see it larger, or take it again. A leaf in a red dashed box could not be measured; take it again. When all leaves are done, tap See result.';
 }

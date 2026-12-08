@@ -9,9 +9,10 @@ import '../core/leaf_color.dart';
 import '../core/urea_advice.dart';
 import '../l10n/app_localizations.dart';
 import '../scan/frame_convert.dart';
+import '../scan/leaf_photo.dart';
 import '../state/app_state.dart';
 import 'format.dart';
-import 'result_screen.dart';
+import 'review_screen.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -39,6 +40,9 @@ class _ScanScreenState extends State<ScanScreen> {
   final List<double> _frameValues = [];
   String? _message;
   bool _messageIsError = false;
+
+  /// Leaf being retaken from the review screen.
+  int? _retake;
 
   @override
   void initState() {
@@ -80,6 +84,12 @@ class _ScanScreenState extends State<ScanScreen> {
 
   void _onFrame(CameraImage img) {
     if (!_capturing) return;
+    final s = AppScope.of(context);
+    final target = _retake ?? s.nextSlot;
+    if (target == null) {
+      _stopCapture(null);
+      return;
+    }
     final rgb = cameraImageToRgb(img);
     if (rgb == null) return;
     // Sensor frames are landscape; the on-screen horizontal guide frame is a
@@ -90,24 +100,78 @@ class _ScanScreenState extends State<ScanScreen> {
         : Roi.center(rgb.width, rgb.height, fw: 0.6, fh: 0.3);
     final leaf = extractLeafColor(rgb, roi: roi);
     if (!leaf.ok) {
-      _stopCapture(_leafReason(leaf.reason), error: true);
+      // No leaf in the frame is not a leaf photo: stay on this leaf.
+      if (leaf.reason == LeafReason.noLeafFound) {
+        _stopCapture(_leafReason(leaf.reason), error: true);
+      } else {
+        _fail(img, target, switch (leaf.reason) {
+          LeafReason.tooMuchGlare => LeafProblem.glare,
+          LeafReason.tooDark => LeafProblem.dark,
+          _ => LeafProblem.leafSmall,
+        }, _leafReason(leaf.reason));
+      }
       return;
     }
     final m = matchLcc(leaf.lab!, kL: 2); // camera mode: exposure not controlled
     if (!m.ok) {
-      _stopCapture(_matchReason(m.reason), error: true);
+      _fail(img, target, m.reason == MatchReason.ambiguous ? LeafProblem.ambiguous : LeafProblem.far,
+          _matchReason(m.reason));
       return;
     }
     _frameValues.add(m.lcc);
     if (_frameValues.length >= _framesPerLeaf) {
       final v = medianOfFrames(_frameValues);
-      final s = AppScope.of(context);
-      s.addReading(v);
+      s.setShot(target, LeafShot.ok(v, photo: _photo(img)));
       HapticFeedback.mediumImpact();
       final t = AppLocalizations.of(context);
-      _stopCapture(t.leafRecorded(digits(context, '${s.currentReadings.length}'), num1(context, v)));
-      if (s.currentReadings.length >= readingsPerField) _finish();
+      _stopCapture(t.leafRecorded(digits(context, '${target + 1}'), num1(context, v)));
+      _afterShot(ok: true);
     }
+  }
+
+  /// Marks the leaf for a retake and moves on (or stays, when retaking).
+  void _fail(CameraImage img, int target, LeafProblem p, String longReason) {
+    final t = AppLocalizations.of(context);
+    AppScope.of(context).setShot(target, LeafShot.failed(p, photo: _photo(img)));
+    _stopCapture(
+        _retake != null
+            ? longReason
+            : t.leafFailedNext(digits(context, '${target + 1}'), problemText(t, p)),
+        error: true);
+    _afterShot(ok: false);
+  }
+
+  void _afterShot({required bool ok}) {
+    final s = AppScope.of(context);
+    if (_retake != null) {
+      if (ok) {
+        _retake = null;
+        _openReview();
+      }
+    } else if (s.allTaken) {
+      _openReview();
+    }
+  }
+
+  Uint8List? _photo(CameraImage img) {
+    try {
+      final rgb = cameraImageToRgb(img, step: 2);
+      return rgb == null ? null : leafPhotoBmp(rgb, sensorOrientation: _cam!.description.sensorOrientation);
+    } on Object {
+      return null; // the reading still counts without a photo
+    }
+  }
+
+  /// Review screen; it returns a leaf index when the farmer wants to retake one.
+  Future<void> _openReview() async {
+    final i = await Navigator.push<int>(context, MaterialPageRoute(builder: (_) => const ReviewScreen()));
+    if (!mounted) return;
+    final t = AppLocalizations.of(context);
+    setState(() {
+      _retake = i;
+      _message = i == null ? null : t.retakingLeaf(digits(context, '${i + 1}'));
+      _messageIsError = false;
+    });
   }
 
   String _leafReason(LeafReason r) {
@@ -126,7 +190,7 @@ class _ScanScreenState extends State<ScanScreen> {
     return r == MatchReason.ambiguous ? t.reasonAmbiguous : t.reasonFar;
   }
 
-  void _stopCapture(String msg, {bool error = false}) {
+  void _stopCapture(String? msg, {bool error = false}) {
     if (!mounted) return;
     if (error) HapticFeedback.heavyImpact();
     setState(() {
@@ -137,19 +201,16 @@ class _ScanScreenState extends State<ScanScreen> {
     });
   }
 
-  void _finish() {
-    final advice = AppScope.of(context).finishSession(DateTime.now());
-    Navigator.pushReplacement(
-        context, MaterialPageRoute(builder: (_) => ResultScreen(advice: advice)));
-  }
-
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final s = AppScope.of(context);
-    final count = s.currentReadings.length;
+    final count = s.takenCount;
+    final reviewNow = _retake == null && s.allTaken;
     return AppPage(
-      title: t.leafCounter(digits(context, '$count'), digits(context, '$readingsPerField')),
+      title: _retake != null
+          ? t.retakingLeaf(digits(context, '${_retake! + 1}'))
+          : t.leafCounter(digits(context, '$count'), digits(context, '$readingsPerField')),
       body: Column(children: [
         Expanded(
           child: _error != null
@@ -199,23 +260,36 @@ class _ScanScreenState extends State<ScanScreen> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Wrap(spacing: 6, children: [
-            for (final r in s.currentReadings)
-              Chip(label: Text(num1(context, r)), backgroundColor: AppColors.card),
+            for (final x in s.shots)
+              if (x != null)
+                Chip(
+                  label: Text(x.ok ? num1(context, x.lcc!) : '!'),
+                  backgroundColor: x.ok ? AppColors.card : AppColors.danger,
+                ),
           ]),
         ),
       ]),
       bottom: Row(children: [
-        if (count > 0)
+        if (count > 0 && _retake == null)
           IconButton(
             tooltip: t.undo,
             iconSize: 32,
-            onPressed: _capturing ? null : s.removeLastReading,
+            onPressed: _capturing ? null : s.removeLastShot,
             icon: const Icon(Icons.undo),
           ),
         Expanded(
-          child: FilledButton.icon(
+          child: reviewNow
+              ? FilledButton.icon(
+                  icon: const Icon(Icons.grid_view, size: 28),
+                  label: Text(t.checkLeaves),
+                  onPressed: _openReview,
+                )
+              : FilledButton.icon(
             icon: const Icon(Icons.camera, size: 28),
-            label: Text(_message != null && _messageIsError ? t.rescan : t.capture),
+            // Same leaf again after a retake failure or with no leaf in the frame.
+            label: Text(_messageIsError && (_retake != null || _message == t.reasonNoLeaf)
+                ? t.rescan
+                : t.capture),
             onPressed: (_cam == null && widget.previewOverride == null) || _capturing
                 ? null
                 : () => setState(() {

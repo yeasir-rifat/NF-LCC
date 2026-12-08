@@ -1012,6 +1012,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Result: no urea needed now. The leaf colour is fine. {n} of 10 leaves are below the limit. Do not apply urea now. Measure again on {date}.'**
   String resultSpeechOk(String n, String date);
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the leaves'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} leaves measured. Tap any photo to see it larger or take it again.'**
+  String reviewIntro(String n);
+
+  /// No description provided for @leafN.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf {n}'**
+  String leafN(String n);
+
+  /// No description provided for @tagLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get tagLow;
+
+  /// No description provided for @tagOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get tagOk;
+
+  /// No description provided for @retake.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake'**
+  String get retake;
+
+  /// No description provided for @retakeLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake leaf {n}'**
+  String retakeLeaf(String n);
+
+  /// No description provided for @problemSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf looked too small'**
+  String get problemSmall;
+
+  /// No description provided for @problemGlare.
+  ///
+  /// In en, this message translates to:
+  /// **'Too bright'**
+  String get problemGlare;
+
+  /// No description provided for @problemDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Too dark'**
+  String get problemDark;
+
+  /// No description provided for @problemFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour did not match'**
+  String get problemFar;
+
+  /// No description provided for @problemAmbiguous.
+  ///
+  /// In en, this message translates to:
+  /// **'Result not certain'**
+  String get problemAmbiguous;
+
+  /// No description provided for @mayNeedUrea.
+  ///
+  /// In en, this message translates to:
+  /// **'Urea may be needed'**
+  String get mayNeedUrea;
+
+  /// No description provided for @likelyNoUrea.
+  ///
+  /// In en, this message translates to:
+  /// **'Urea may not be needed'**
+  String get likelyNoUrea;
+
+  /// No description provided for @legendBelowN.
+  ///
+  /// In en, this message translates to:
+  /// **'Below {n}'**
+  String legendBelowN(String n);
+
+  /// No description provided for @legendOkN.
+  ///
+  /// In en, this message translates to:
+  /// **'OK {n}'**
+  String legendOkN(String n);
+
+  /// No description provided for @legendLeftN.
+  ///
+  /// In en, this message translates to:
+  /// **'Left {n}'**
+  String legendLeftN(String n);
+
+  /// No description provided for @seeResult.
+  ///
+  /// In en, this message translates to:
+  /// **'See result'**
+  String get seeResult;
+
+  /// No description provided for @resultAfterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'The result opens when all 10 are done'**
+  String get resultAfterAll;
+
+  /// No description provided for @leafFailedNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf {n} could not be measured: {reason}. You can retake it later.'**
+  String leafFailedNext(String n, String reason);
+
+  /// No description provided for @checkLeaves.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the leaves'**
+  String get checkLeaves;
+
+  /// No description provided for @retakingLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Retaking leaf {n}'**
+  String retakingLeaf(String n);
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @reviewSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'Here are the photos and readings of the ten leaves. Tap a photo to see it larger, or take it again. A leaf in a red dashed box could not be measured; take it again. When all leaves are done, tap See result.'**
+  String get reviewSpeech;
 }
 
 class _AppLocalizationsDelegate

@@ -525,4 +525,93 @@ class AppLocalizationsBn extends AppLocalizations {
   String resultSpeechOk(String n, String date) {
     return 'ফলাফল: এখন সার লাগবে না। পাতার রং ঠিক আছে। দশটির মধ্যে $nটি পাতা সীমার নিচে। এখন ইউরিয়া দেবেন না। $date আবার মাপুন।';
   }
+
+  @override
+  String get reviewTitle => 'পাতাগুলো দেখে নিন';
+
+  @override
+  String reviewIntro(String n) {
+    return '$nটি পাতা ঠিকমতো মাপা হয়েছে। যেকোনো ছবিতে ট্যাপ করে বড় করে দেখুন বা আবার তুলুন।';
+  }
+
+  @override
+  String leafN(String n) {
+    return 'পাতা $n';
+  }
+
+  @override
+  String get tagLow => 'কম';
+
+  @override
+  String get tagOk => 'ঠিক';
+
+  @override
+  String get retake => 'আবার তুলুন';
+
+  @override
+  String retakeLeaf(String n) {
+    return 'পাতা $n আবার তুলুন';
+  }
+
+  @override
+  String get problemSmall => 'পাতা ছোট দেখা গেছে';
+
+  @override
+  String get problemGlare => 'আলো বেশি ছিল';
+
+  @override
+  String get problemDark => 'আলো কম ছিল';
+
+  @override
+  String get problemFar => 'রং চার্টে মেলেনি';
+
+  @override
+  String get problemAmbiguous => 'ফল নিশ্চিত নয়';
+
+  @override
+  String get mayNeedUrea => 'সার লাগতে পারে';
+
+  @override
+  String get likelyNoUrea => 'সার না-ও লাগতে পারে';
+
+  @override
+  String legendBelowN(String n) {
+    return 'নিচে $n';
+  }
+
+  @override
+  String legendOkN(String n) {
+    return 'ঠিক $n';
+  }
+
+  @override
+  String legendLeftN(String n) {
+    return 'বাকি $n';
+  }
+
+  @override
+  String get seeResult => 'ফলাফল দেখুন';
+
+  @override
+  String get resultAfterAll => '১০টি ঠিক হলে ফলাফল খুলবে';
+
+  @override
+  String leafFailedNext(String n, String reason) {
+    return '$n নম্বর পাতা মাপা যায়নি: $reason। পরে আবার তুলবেন।';
+  }
+
+  @override
+  String get checkLeaves => 'পাতাগুলো দেখুন';
+
+  @override
+  String retakingLeaf(String n) {
+    return 'পাতা $n আবার তুলছেন';
+  }
+
+  @override
+  String get close => 'বন্ধ করুন';
+
+  @override
+  String get reviewSpeech =>
+      'এখানে দশটি পাতার ছবি আর মাপ আছে। কোনো ছবিতে ট্যাপ করলে বড় করে দেখা যাবে, চাইলে আবার তুলতে পারবেন। লাল দাগের ঘরের পাতা মাপা যায়নি, সেটা আবার তুলুন। সব পাতা ঠিক হলে ফলাফল দেখুন চাপুন।';
 }

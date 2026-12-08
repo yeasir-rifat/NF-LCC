@@ -211,10 +211,11 @@ class DlPrimaryButton extends StatelessWidget {
 
 /// Small LCC scale (four olive panels) with a dashed limit mark and a
 /// marker at [value]. Panels sit at LCC 2..5, so the bar spans 1.5..5.5.
+/// Without [threshold] there is no limit mark.
 class LccMiniBar extends StatelessWidget {
   final double value;
-  final double threshold;
-  const LccMiniBar({super.key, required this.value, required this.threshold});
+  final double? threshold;
+  const LccMiniBar({super.key, required this.value, this.threshold});
 
   // LCC panel colours used on the history and result cards (design).
   static const panels = [Color(0xFF697A1A), Color(0xFF4C5C1E), Color(0xFF35411C), Color(0xFF1E2716)];
@@ -241,13 +242,14 @@ class LccMiniBar extends StatelessWidget {
                 ]),
               ),
             ),
-            Positioned(
-              left: _pos(threshold) * w,
-              top: 1,
-              width: 1,
-              height: 12,
-              child: const CustomPaint(painter: _VDash(Dl.act)),
-            ),
+            if (threshold != null)
+              Positioned(
+                left: _pos(threshold!) * w,
+                top: 1,
+                width: 1,
+                height: 12,
+                child: const CustomPaint(painter: _VDash(Dl.act)),
+              ),
             Positioned(
               left: _pos(value) * w - 0.75,
               top: 0,
