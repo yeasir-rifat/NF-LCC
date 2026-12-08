@@ -4,7 +4,9 @@ import 'dart:typed_data';
 
 import '../core/leaf_color.dart';
 
-enum FrameFormat { yuv420, bgra8888 }
+/// yuv420: Y, U, V planes (U/V may be interleaved: pixel stride 2).
+/// nv21: one plane, Y rows then interleaved V/U rows at half resolution.
+enum FrameFormat { yuv420, nv21, bgra8888 }
 
 class PlaneData {
   final Uint8List bytes;
@@ -41,6 +43,21 @@ RgbImage frameToRgb(FrameData f, {int step = 4}) {
           out[o + 2] = (yv + 1.772 * uu).round().clamp(0, 255);
         }
       }
+    case FrameFormat.nv21:
+      final p = f.planes[0], rs = p.bytesPerRow, vu = rs * f.height;
+      for (var oy = 0; oy < h; oy++) {
+        final sy = oy * step;
+        for (var ox = 0; ox < w; ox++) {
+          final sx = ox * step;
+          final yv = p.bytes[sy * rs + sx];
+          final i = vu + (sy >> 1) * rs + (sx & ~1);
+          final vv = p.bytes[i] - 128, uu = p.bytes[i + 1] - 128;
+          final o = (oy * w + ox) * 3;
+          out[o] = (yv + 1.402 * vv).round().clamp(0, 255);
+          out[o + 1] = (yv - 0.344136 * uu - 0.714136 * vv).round().clamp(0, 255);
+          out[o + 2] = (yv + 1.772 * uu).round().clamp(0, 255);
+        }
+      }
     case FrameFormat.bgra8888:
       final p = f.planes[0];
       for (var oy = 0; oy < h; oy++) {
@@ -66,7 +83,7 @@ LumaImage lumaCrop(FrameData f, Roi roi, {int step = 2}) {
     final sy = roi.y + oy * step;
     for (var ox = 0; ox < w; ox++) {
       final sx = roi.x + ox * step;
-      if (f.format == FrameFormat.yuv420) {
+      if (f.format != FrameFormat.bgra8888) {
         out[oy * w + ox] = p.bytes[sy * p.bytesPerRow + sx];
       } else {
         final i = sy * p.bytesPerRow + sx * 4;

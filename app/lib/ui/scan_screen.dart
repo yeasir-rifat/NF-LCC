@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:camera/camera.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -73,6 +74,22 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   _Status? _note;
   Timer? _noteTimer;
 
+  // Camera opening: one at a time; a newer request makes an older one stale.
+  bool _opening = false;
+  int _openGen = 0;
+  Timer? _watchdog;
+  DateTime? _streamSince;
+  int _restarts = 0;
+
+  // Health of the frame checks, for the watchdog and the diagnostics line
+  // (long-press the leaf count).
+  int _framesIn = 0, _checked = 0, _errors = 0;
+  DateTime? _lastResult;
+  String? _lastError;
+  FrameQuality? _lastQ;
+  String _frameInfo = '';
+  bool _diag = false;
+
   bool _voice = false;
   String? _spoken;
   DateTime _lastSpoke = DateTime(0);
@@ -91,6 +108,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
           a.dispose();
         }
       });
+      _watchdog = Timer.periodic(const Duration(seconds: 1), (_) => _checkHealth());
     }
   }
 
@@ -99,6 +117,8 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     SystemChrome.setPreferredOrientations(const []);
     _noteTimer?.cancel();
+    _watchdog?.cancel();
+    _openGen++;
     _cam?.dispose();
     _analyzer?.dispose();
     if (_voice) Speech.instance.stop();
@@ -108,21 +128,29 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (widget.previewOverride != null) return;
-    // Free the camera in the background; open it again on return.
-    if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) {
+    // Free the camera when the app goes to the background and open it
+    // again on return. Not on "inactive": the camera permission dialog
+    // makes the app inactive while the camera is still being opened, and
+    // closing then would leave the preview without frames.
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
+      _openGen++; // an opening in progress is now stale
       final cam = _cam;
       if (cam != null) {
         setState(() => _cam = null);
         cam.dispose();
       }
-    } else if (state == AppLifecycleState.resumed && _cam == null) {
+    } else if (state == AppLifecycleState.resumed && _cam == null && !_opening) {
       _init();
     }
   }
 
   Future<void> _init() async {
-    final isIos = Theme.of(context).platform == TargetPlatform.iOS;
-    setState(() => _error = null);
+    if (_opening) return;
+    _opening = true;
+    final gen = ++_openGen;
+    final isIos = defaultTargetPlatform == TargetPlatform.iOS;
+    if (mounted) setState(() => _error = null);
+    CameraController? opened;
     try {
       final cams = await availableCameras();
       final back = cams.firstWhere((c) => c.lensDirection == CameraLensDirection.back, orElse: () => cams.first);
@@ -132,6 +160,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
         enableAudio: false,
         imageFormatGroup: isIos ? ImageFormatGroup.bgra8888 : ImageFormatGroup.yuv420,
       );
+      opened = cam;
       await cam.initialize();
       Future<void> tryDo(Future<void> Function() f) async {
         try {
@@ -148,18 +177,70 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       // Focus and meter the light on the leaf in the middle, not the sky.
       await tryDo(() => cam.setFocusPoint(const Offset(0.5, 0.5)));
       await tryDo(() => cam.setExposurePoint(const Offset(0.5, 0.5)));
-      await cam.startImageStream(_onFrame);
-      if (!mounted) {
+      if (!mounted || gen != _openGen) {
         await cam.dispose();
         return;
       }
+      _framesIn = 0;
+      _streamSince = DateTime.now();
+      await cam.startImageStream(_onFrame);
+      if (!mounted || gen != _openGen) {
+        await cam.dispose();
+        return;
+      }
+      opened = null;
       setState(() => _cam = cam);
     } on CameraException catch (e) {
-      if (mounted) setState(() => _error = e.code);
+      if (mounted && gen == _openGen) setState(() => _error = e.code);
     } on Exception catch (e) {
       // e.g. no camera on the device, or the plugin is unavailable
-      if (mounted) setState(() => _error = e.runtimeType.toString());
+      if (mounted && gen == _openGen) setState(() => _error = e.runtimeType.toString());
+    } finally {
+      if (opened != null) await opened.dispose().catchError((Object _) {});
+      _opening = false;
+      // Went to the background and came back while opening: open again.
+      if (mounted &&
+          gen != _openGen &&
+          _cam == null &&
+          WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+        _init();
+      }
     }
+  }
+
+  /// Once a second: restarts the camera if it sends no frames, and the
+  /// checks if they stop answering, so the screen never just sits there.
+  void _checkHealth() {
+    if (!mounted) return;
+    final now = DateTime.now();
+    final cam = _cam, since = _streamSince;
+    if (cam != null && _framesIn == 0 && since != null && now.difference(since) > const Duration(seconds: 3)) {
+      if (_restarts < 3) {
+        _restarts++;
+        _restartCamera();
+      } else {
+        setState(() => _lastError = 'no frames from the camera');
+      }
+      return;
+    }
+    final last = _lastResult ?? since;
+    if (_analyzer != null && _framesIn > 0 && last != null && now.difference(last) > const Duration(seconds: 4)) {
+      // The background checks stopped: carry on in the app itself.
+      final old = _analyzer;
+      _analyzer = FrameAnalyzer.inline();
+      _lastResult = now;
+      _lastError = 'checks restarted';
+      old?.dispose();
+      if (_coach.phase == CoachPhase.capturing) setState(() => _coach.reset());
+    }
+  }
+
+  Future<void> _restartCamera() async {
+    final cam = _cam;
+    _openGen++;
+    setState(() => _cam = null);
+    await cam?.dispose();
+    if (mounted) _init();
   }
 
   /// Keeps the light the same across the burst of one leaf.
@@ -175,12 +256,17 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   }
 
   void _onFrame(CameraImage img) {
+    _framesIn++;
     final a = _analyzer, cam = _cam;
     if (a == null || cam == null || _handling || _frame.isEmpty || !mounted) return;
     final now = DateTime.now();
     if (now.difference(_lastSent) < const Duration(milliseconds: 110)) return; // ~9 checks a second
     final f = frameData(img);
-    if (f == null) return;
+    if (f == null) {
+      _frameInfo = 'format ${img.format.group.name} (${img.format.raw}) not used';
+      return;
+    }
+    _frameInfo = '${f.width}x${f.height} ${f.format.name} ${f.planes.length}p';
     _lastSent = now;
     final o = cam.description.sensorOrientation;
     final job = AnalysisJob(
@@ -190,7 +276,15 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       o,
     );
     a.analyze(job).then((q) {
-      if (q != null && mounted) _onQuality(q);
+      if (q == null || !mounted) return;
+      _checked++;
+      _lastResult = DateTime.now();
+      _lastQ = q;
+      _onQuality(q);
+    }, onError: (Object e) {
+      _errors++;
+      _lastError = '$e';
+      if (_diag && mounted) setState(() {});
     });
   }
 
@@ -539,6 +633,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                 ),
               ),
               Positioned(left: 4, right: 4, top: pad.top + 4, child: _topBar(t, s)),
+              if (_diag) Positioned(left: 12, right: 12, top: pad.top + 52, child: _diagnostics()),
               Positioned(
                 left: 32,
                 right: 32,
@@ -634,6 +729,27 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     );
   }
 
+  /// One line about the camera and the checks, for field testing.
+  Widget _diagnostics() {
+    final q = _lastQ;
+    final parts = [
+      _frameInfo.isEmpty ? 'no frame yet' : _frameInfo,
+      'in $_framesIn · checked $_checked · errors $_errors',
+      if (q != null)
+        '${q.check.name} lcc ${q.lcc?.toStringAsFixed(1) ?? '-'} sharp ${q.sharpness.toStringAsFixed(0)} '
+            'move ${q.motion.toStringAsFixed(3)} leaf ${(q.leafFraction * 100).round()}%',
+      if (_lastError != null) 'last error: $_lastError',
+    ];
+    return DecoratedBox(
+      decoration: BoxDecoration(color: const Color(0xCC000000), borderRadius: BorderRadius.circular(8)),
+      child: Padding(
+        padding: const EdgeInsets.all(8),
+        child: Text(parts.join('\n'),
+            style: const TextStyle(fontFamily: 'monospace', fontSize: 11, height: 1.35, color: Colors.white)),
+      ),
+    );
+  }
+
   Widget _topBar(AppLocalizations t, AppState s) {
     Widget icon(IconData i, String tip, VoidCallback onTap, {Color color = Colors.white}) => IconButton(
           tooltip: tip,
@@ -655,7 +771,8 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     );
     return Row(children: [
       icon(Icons.close, t.camStop, _close),
-      Expanded(child: count),
+      // Long-press: diagnostics line for field testing.
+      Expanded(child: GestureDetector(onLongPress: () => setState(() => _diag = !_diag), child: count)),
       icon(Icons.help_outline, t.camGuide, _showGuide),
       icon(_voice ? Icons.volume_up : Icons.volume_up_outlined, _voice ? t.camVoiceOn : t.camVoiceOff, _toggleVoice,
           color: _voice ? Dl.lime : Colors.white),

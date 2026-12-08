@@ -33,8 +33,7 @@ class _Core {
     const step = 2;
     final rgb = frameToRgb(j.frame, step: step);
     final luma = lumaCrop(j.frame, j.frameRoi, step: 2);
-    final q = assessFrame(
-        rgb: rgb, colourRoi: scaleRoi(j.colourRoi, step), luma: luma, prevGrid: _prevGrid);
+    final q = assessFrame(rgb: rgb, colourRoi: scaleRoi(j.colourRoi, step), luma: luma, prevGrid: _prevGrid);
     _prevGrid = q.grid;
     _last = j;
     return q;
@@ -51,6 +50,19 @@ class _Core {
   }
 
   void reset() => _prevGrid = null;
+}
+
+/// The checks failed on a frame (or did not answer in time).
+class AnalysisError implements Exception {
+  final String message;
+  const AnalysisError(this.message);
+  @override
+  String toString() => message;
+}
+
+class _Failure {
+  final String message;
+  const _Failure(this.message);
 }
 
 abstract class FrameAnalyzer {
@@ -96,6 +108,7 @@ class _IsolateAnalyzer implements FrameAnalyzer {
   final _pending = <int, Completer<Object?>>{};
   var _nextId = 0;
   var _busy = false;
+  static const _timeout = Duration(seconds: 3);
 
   _IsolateAnalyzer(this._isolate, this._send, this._receive) {
     _receive.listen((m) {
@@ -124,23 +137,37 @@ class _IsolateAnalyzer implements FrameAnalyzer {
         return;
       }
       final (id, kind, job) = m as (int, String, AnalysisJob?);
-      final Object? result = switch (kind) {
-        'analyze' => core.analyze(job!),
-        'photo' => core.photo(),
-        _ => () {
-            core.reset();
-            return null;
-          }(),
-      };
+      Object? result;
+      try {
+        result = switch (kind) {
+          'analyze' => core.analyze(job!),
+          'photo' => core.photo(),
+          _ => () {
+              core.reset();
+              return null;
+            }(),
+        };
+      } on Object catch (e) {
+        // An uncaught error would end the isolate and every later frame
+        // would wait for ever: report it and keep going.
+        result = _Failure('$e');
+      }
       out?.send((id, result));
     });
   }
 
-  Future<Object?> _ask(String kind, [AnalysisJob? job]) {
+  Future<Object?> _ask(String kind, [AnalysisJob? job]) async {
     final id = _nextId++;
     final c = _pending[id] = Completer<Object?>();
     _send.send((id, kind, job));
-    return c.future;
+    try {
+      final r = await c.future.timeout(_timeout);
+      if (r is _Failure) throw AnalysisError(r.message);
+      return r;
+    } on TimeoutException {
+      _pending.remove(id);
+      throw const AnalysisError('no answer from the checks');
+    }
   }
 
   @override
@@ -158,7 +185,7 @@ class _IsolateAnalyzer implements FrameAnalyzer {
   Future<Uint8List?> photo() async => await _ask('photo') as Uint8List?;
 
   @override
-  void reset() => _ask('reset');
+  void reset() => _ask('reset').ignore();
 
   @override
   void dispose() {

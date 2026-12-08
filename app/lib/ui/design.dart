@@ -77,23 +77,14 @@ class DlCard extends StatelessWidget {
       );
 }
 
-/// 4-cell brand mark used as the app logo.
+/// The app logo: the same mark as the launcher icon, no background.
 class DlLogo extends StatelessWidget {
   final double size;
   const DlLogo({super.key, this.size = 36});
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-        borderRadius: BorderRadius.circular(size * 10 / 36),
-        child: SizedBox(
-          width: size,
-          height: size,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [for (final c in Dl.brandStrips) Expanded(child: ColoredBox(color: c))],
-          ),
-        ),
-      );
+  Widget build(BuildContext context) =>
+      Image.asset('assets/brand/dlcc_mark.png', width: size, height: size, filterQuality: FilterQuality.medium);
 }
 
 /// Field icon: a quadrilateral plot with one furrow line (design system "জমি").
@@ -139,8 +130,7 @@ class _FieldPainter extends CustomPainter {
 }
 
 /// Text style from size and line height in px, as written in the design.
-TextStyle dlTs(double size, double lineHeight,
-        {FontWeight weight = FontWeight.w400, Color color = Dl.ink}) =>
+TextStyle dlTs(double size, double lineHeight, {FontWeight weight = FontWeight.w400, Color color = Dl.ink}) =>
     TextStyle(fontSize: size, height: lineHeight / size, fontWeight: weight, color: color);
 
 /// Screen header: plain back arrow and title. No background on the icon.

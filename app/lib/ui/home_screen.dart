@@ -90,6 +90,20 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
+/// "DLCC" heavier than Lato Bold (no heavier face is bundled): sharp
+/// same-colour shadows a little to each side thicken the strokes.
+class _AppName extends StatelessWidget {
+  const _AppName();
+
+  @override
+  Widget build(BuildContext context) => Text('DLCC',
+      style: _ts(22, 28, weight: FontWeight.w700).copyWith(letterSpacing: 0.8, color: Dl.ink, shadows: const [
+        Shadow(color: Dl.ink, offset: Offset(0.45, 0)),
+        Shadow(color: Dl.ink, offset: Offset(-0.45, 0)),
+        Shadow(color: Dl.ink, offset: Offset(0, 0.35)),
+      ]));
+}
+
 class _TopBar extends StatelessWidget {
   const _TopBar();
 
@@ -97,7 +111,7 @@ class _TopBar extends StatelessWidget {
   Widget build(BuildContext context) => Row(children: [
         const DlLogo(),
         const SizedBox(width: 10),
-        Text('DLCC', style: _ts(21, 28, weight: FontWeight.w700).copyWith(letterSpacing: 0.3)),
+        const _AppName(),
         const Spacer(),
         const _LanguageSwitch(),
       ]);
@@ -117,8 +131,7 @@ class _LanguageSwitch extends StatelessWidget {
             color: active ? Dl.surface : Colors.transparent,
             borderRadius: BorderRadius.circular(999),
           ),
-          child: Text(label,
-              style: _ts(14, 20, weight: FontWeight.w700, color: active ? Dl.ink : Dl.muted)),
+          child: Text(label, style: _ts(14, 20, weight: FontWeight.w700, color: active ? Dl.ink : Dl.muted)),
         );
     return Semantics(
       button: true,
@@ -169,8 +182,7 @@ class _ClockState extends State<_Clock> {
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(weekdayDate(context, _now), style: _ts(14, 20, color: Dl.muted)),
         Text(clock(context, _now),
-            style: _ts(26, 32, weight: FontWeight.w700)
-                .copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+            style: _ts(26, 32, weight: FontWeight.w700).copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
       ]);
 }
 
@@ -217,8 +229,7 @@ class _FieldCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final f = field;
-    void edit() =>
-        Navigator.push(context, MaterialPageRoute(builder: (_) => const FieldSetupScreen()));
+    void edit() => Navigator.push(context, MaterialPageRoute(builder: (_) => const FieldSetupScreen()));
 
     if (f == null) {
       return DlCard(
@@ -244,7 +255,7 @@ class _FieldCard extends StatelessWidget {
     final measured = sessions.where((x) => !_day(x.date).isBefore(planted)).length;
 
     return DlCard(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Expanded(
@@ -296,8 +307,7 @@ class _SeasonTimeline extends StatelessWidget {
     final planted = _day(field.plantingDate);
     final start = firstMeasureDate(field);
     var booting = field.bootingDate == null
-        ? planted.add(Duration(
-            days: _approxBootingDay[field.season]! + (field.method == Method.directSeeded ? 10 : 0)))
+        ? planted.add(Duration(days: _approxBootingDay[field.season]! + (field.method == Method.directSeeded ? 10 : 0)))
         : _day(field.bootingDate!);
     if (!booting.isAfter(start)) booting = start.add(const Duration(days: 30));
     final span = booting.difference(planted).inDays.toDouble();
@@ -311,8 +321,7 @@ class _SeasonTimeline extends StatelessWidget {
             width: ((to - from) * w).clamp(0.0, w),
             top: 8,
             height: 6,
-            child: DecoratedBox(
-                decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3))),
+            child: DecoratedBox(decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3))),
           );
       final labelStyle = _ts(12, 16, color: Dl.muted);
       Widget label(double p, String text, {TextStyle? style, bool center = true}) => Positioned(
@@ -360,12 +369,10 @@ class _SeasonTimeline extends StatelessWidget {
               Positioned(
                   left: 0,
                   top: 0,
-                  child: Text(field.method == Method.transplanted ? t.tlTransplant : t.tlSowing,
-                      style: labelStyle)),
+                  child: Text(field.method == Method.transplanted ? t.tlTransplant : t.tlSowing, style: labelStyle)),
             if ((pToday - pStart).abs() > 0.16) label(pStart, t.tlStart),
             label(pToday, t.tlToday, style: _ts(12, 16, weight: FontWeight.w700, color: Dl.primary)),
-            if (pToday < 0.86)
-              Positioned(right: 0, top: 0, child: Text(t.tlBooting, style: labelStyle)),
+            if (pToday < 0.86) Positioned(right: 0, top: 0, child: Text(t.tlBooting, style: labelStyle)),
           ]),
         ),
       ]);
@@ -392,7 +399,9 @@ class _LastReadingCard extends StatelessWidget {
       final due = !_day(nextDate).isAfter(today);
       final title = due
           ? t.nextReadingToday
-          : (last == null ? t.readingStartsOn(dayMonth(context, nextDate)) : t.nextReadingOn(dayMonth(context, nextDate)));
+          : (last == null
+              ? t.readingStartsOn(dayMonth(context, nextDate))
+              : t.nextReadingOn(dayMonth(context, nextDate)));
       next = _NextReadingBox(title: title, hint: due ? t.bestTimeHint : null);
     }
 
@@ -412,7 +421,7 @@ class _LastReadingCard extends StatelessWidget {
     final need = l.status == AdviceStatus.applyUrea;
     final below = l.readings.where((r) => r < thr).length;
     return DlCard(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Expanded(
@@ -532,8 +541,7 @@ class _LccBar extends StatelessWidget {
               width: 1.5,
               height: 20,
               child: DecoratedBox(
-                decoration:
-                    BoxDecoration(color: Dl.ink, borderRadius: BorderRadius.circular(1)),
+                decoration: BoxDecoration(color: Dl.ink, borderRadius: BorderRadius.circular(1)),
               ),
             ),
           ]),
@@ -542,8 +550,7 @@ class _LccBar extends StatelessWidget {
         Row(children: [
           for (final v in const [2, 3, 4, 5])
             Expanded(
-              child: Text(digits(context, '$v'),
-                  textAlign: TextAlign.center, style: _ts(12, 16, color: Dl.muted)),
+              child: Text(digits(context, '$v'), textAlign: TextAlign.center, style: _ts(12, 16, color: Dl.muted)),
             ),
         ]),
       ]);

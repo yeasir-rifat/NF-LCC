@@ -27,6 +27,7 @@ flutter:
   generate: true
   assets:
     - assets/licenses/
+    - assets/brand/
   fonts:
     - family: Kalpurush
       fonts:

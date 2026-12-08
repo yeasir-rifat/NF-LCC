@@ -141,6 +141,31 @@ void main() {
       expect(bd.getInt32(22, Endian.little), greaterThan(bd.getInt32(18, Endian.little))); // portrait
     });
 
+    test('NV21 (one plane, V/U interleaved) converts like YUV', () {
+      const w = 8, h = 8;
+      final b = Uint8List(w * h * 3 ~/ 2);
+      for (var i = 0; i < w * h; i++) {
+        b[i] = 100;
+      }
+      for (var i = w * h; i < b.length; i += 2) {
+        b[i] = 160; // V: more red
+        b[i + 1] = 128; // U
+      }
+      final rgb = frameToRgb(FrameData(w, h, FrameFormat.nv21, [PlaneData(b, w)]), step: 2);
+      expect(rgb.data[0], greaterThan(rgb.data[1])); // red above green
+      expect(rgb.data[0], greaterThan(140));
+    });
+
+    test('the background checks survive a bad frame and keep answering', () async {
+      final a = await FrameAnalyzer.start();
+      addTearDown(a.dispose);
+      final f = leafFrame(3.5);
+      final bad = AnalysisJob(f, Roi(0, 0, f.width * 4, f.height * 4), Roi(0, 0, 10, 10), 90);
+      await expectLater(a.analyze(bad), throwsA(isA<AnalysisError>()));
+      final r = await a.analyze(job(leafFrame(3.5)));
+      expect(r!.check, isNot(Check.noLeaf));
+    });
+
     test('the background isolate gives the same answer', () async {
       final a = await FrameAnalyzer.start();
       addTearDown(a.dispose);

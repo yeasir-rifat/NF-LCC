@@ -8,7 +8,8 @@ import 'frame_data.dart';
 /// Copies a camera frame into plain [FrameData], or null for other formats.
 FrameData? frameData(CameraImage img) {
   final format = switch (img.format.group) {
-    ImageFormatGroup.yuv420 => FrameFormat.yuv420,
+    ImageFormatGroup.yuv420 when img.planes.length >= 3 => FrameFormat.yuv420,
+    ImageFormatGroup.nv21 || ImageFormatGroup.yuv420 when img.planes.length == 1 => FrameFormat.nv21,
     ImageFormatGroup.bgra8888 => FrameFormat.bgra8888,
     _ => null,
   };
