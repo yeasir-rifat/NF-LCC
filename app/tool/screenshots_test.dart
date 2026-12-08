@@ -129,13 +129,17 @@ void reviewShots(AppState s, {bool withFailure = true}) {
 }
 
 Future<void> shoot(WidgetTester tester, String name, Widget Function(AppState) screen,
-    {String locale = 'bn', bool withData = true, void Function(AppState)? prepare}) async {
+    {String locale = 'bn', bool withData = true, void Function(AppState)? prepare, Future<void> Function()? act}) async {
   SharedPreferences.setMockInitialValues(prefs(locale: locale, withData: withData));
   final state = await AppState.load();
   prepare?.call(state);
   final key = GlobalKey();
   await tester.pumpWidget(RepaintBoundary(key: key, child: NfLccApp(state: state, home: screen(state))));
   await tester.pumpAndSettle();
+  if (act != null) {
+    await act();
+    await tester.pumpAndSettle();
+  }
   // Decode in-memory photos (review screen) before the capture.
   await tester.runAsync(() async {
     for (final e in find.byType(Image).evaluate()) {
@@ -244,7 +248,15 @@ void main() {
     await shoot(tester, '02_home', (_) => const HomeScreen());
     await shoot(tester, '03_home_english', (_) => const HomeScreen(), locale: 'en');
     await shoot(tester, '04_field_setup', (_) => const FieldSetupScreen());
-    await shoot(tester, '05_prep', (_) => const PrepScreen());
+    for (var i = 0; i < 5; i++) {
+      await shoot(tester, '05_prep_${i + 1}', (_) => const PrepScreen(), act: () async {
+        for (var k = 0; k < i; k++) {
+          await tester.tap(find.text('পরের ধাপ'));
+          await tester.pumpAndSettle();
+        }
+      });
+    }
+    await shoot(tester, '05_prep_english', (_) => const PrepScreen(), locale: 'en');
     await shoot(
       tester,
       '06_scan',
@@ -286,6 +298,7 @@ void main() {
     );
     await shoot(tester, '10_history', (_) => const HistoryScreen());
     await shoot(tester, '11_help', (_) => const HelpScreen());
+    await shoot(tester, '11_help_english', (_) => const HelpScreen(), locale: 'en');
     await shoot(tester, '12_result_english', (_) => ResultScreen(advice: apply), locale: 'en');
     await shoot(tester, '13_history_english', (_) => const HistoryScreen(), locale: 'en');
     await shoot(tester, '14_history_empty', (_) => const HistoryScreen(), withData: false);

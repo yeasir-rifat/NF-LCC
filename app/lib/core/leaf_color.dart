@@ -7,6 +7,10 @@ import 'dart:typed_data';
 
 import 'color.dart';
 
+/// Saturation spread (p90/p10) above which the leaf has sun sheen on it.
+/// Even leaves and real chart panels stay below 2.0 (tool/scan_accuracy_test.dart).
+const double maxUnevenness = 2.1;
+
 enum LeafReason { ok, noLeafFound, leafTooSmall, tooMuchGlare, tooDark }
 
 class LeafColor {
@@ -15,9 +19,12 @@ class LeafColor {
   final double glareFraction;
   final double darkFraction;
   final int usedPixels;
+
+  /// Spread of saturation across the box (1 = even); high means sun sheen.
+  final double unevenness;
   final LeafReason reason;
-  const LeafColor(this.lab, this.leafFraction, this.glareFraction, this.darkFraction,
-      this.usedPixels, this.reason);
+  const LeafColor(this.lab, this.leafFraction, this.glareFraction, this.darkFraction, this.usedPixels, this.reason,
+      {this.unevenness = 1});
   bool get ok => reason == LeafReason.ok;
 }
 
@@ -104,6 +111,13 @@ LeafColor extractLeafColor(RgbImage img, {Roi? roi, bool segment = true, int ste
   // Keep the middle 20..80 % by lightness (drops midrib, veins, local shadow).
   labs.sort((p, q) => p.l.compareTo(q.l));
   final kept = labs.sublist((labs.length * 0.2).floor(), (labs.length * 0.8).ceil());
+  // Sun sheen washes the colour out (whiter, less saturated) well beyond
+  // the white spot itself, and a washed-out leaf reads as a darker LCC. A
+  // leaf's own colour is even, so a big spread of saturation across the box
+  // means sheen: p90 / p10 of chroma over lightness.
+  final sats = [for (final c in labs) math.sqrt(c.a * c.a + c.b * c.b) / (c.l + 5)]..sort();
+  final p10 = sats[(sats.length * 0.1).floor()], p90 = sats[(sats.length * 0.9).floor()];
+  final unevenness = p10 <= 0 ? 99.0 : p90 / p10;
   double med(double Function(Lab) f) {
     final v = kept.map(f).toList()..sort();
     return v[v.length ~/ 2];
@@ -113,10 +127,10 @@ LeafColor extractLeafColor(RgbImage img, {Roi? roi, bool segment = true, int ste
   var reason = LeafReason.ok;
   if (leafFraction < 0.15) {
     reason = LeafReason.leafTooSmall;
-  } else if (glareF > 0.25) {
+  } else if (glareF > 0.25 || unevenness > maxUnevenness) {
     reason = LeafReason.tooMuchGlare;
   } else if (darkF > 0.25) {
     reason = LeafReason.tooDark;
   }
-  return LeafColor(lab, leafFraction, glareF, darkF, kept.length, reason);
+  return LeafColor(lab, leafFraction, glareF, darkF, kept.length, reason, unevenness: unevenness);
 }

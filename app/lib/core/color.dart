@@ -51,6 +51,24 @@ Lab linearToLab(double r, double g, double b) {
 Lab srgb8ToLab(int r, int g, int b) =>
     linearToLab(srgbToLinear(r / 255), srgbToLinear(g / 255), srgbToLinear(b / 255));
 
+/// Lab -> linear RGB (may leave 0..1 for colours outside sRGB).
+(double, double, double) labToLinear(Lab lab) {
+  final fy = (lab.l + 16) / 116;
+  final fx = fy + lab.a / 500;
+  final fz = fy - lab.b / 200;
+  double inv(double f) {
+    final f3 = f * f * f;
+    return f3 > _eps ? f3 : (116 * f - 16) / _kappa;
+  }
+
+  final x = inv(fx) * _white[0], y = inv(fy) * _white[1], z = inv(fz) * _white[2];
+  return (
+    3.2404542 * x - 1.5371385 * y - 0.4985314 * z,
+    -0.9692660 * x + 1.8760108 * y + 0.0415560 * z,
+    0.0556434 * x - 0.2040259 * y + 1.0572252 * z,
+  );
+}
+
 /// Lab -> 8-bit sRGB (for drawing swatches).
 List<int> labToSrgb8(Lab lab) {
   final fy = (lab.l + 16) / 116;

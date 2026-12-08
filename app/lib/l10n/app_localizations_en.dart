@@ -180,7 +180,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placeholderWarning =>
-      'Test version: LCC colors are not yet lab-measured. Consult your agriculture office before applying fertilizer.';
+      'Test version: LCC colours come from a phone photo of a real chart, not a lab measurement. Consult your agriculture office before applying fertilizer.';
 
   @override
   String get helpContacts =>
@@ -784,4 +784,147 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notTakenYet => 'Not taken yet';
+
+  @override
+  String guideStep(String n, String total) {
+    return 'Step $n of $total';
+  }
+
+  @override
+  String get guideNext => 'Next step';
+
+  @override
+  String get guideSkip => 'Skip';
+
+  @override
+  String get guideStart => 'Start measuring';
+
+  @override
+  String get guideDone => 'OK';
+
+  @override
+  String get g1Chip => 'Leaf';
+
+  @override
+  String get g1Title => 'The top fully open leaf';
+
+  @override
+  String get g1Body =>
+      'Not the new rolled leaf, but the fully open leaf just below it. Don\'t tear it off; leave it on the plant.';
+
+  @override
+  String get g2Chip => 'Shade';
+
+  @override
+  String get g2Title => 'Keep the leaf in your shade';
+
+  @override
+  String get g2Body =>
+      'Stand with the sun at your back so the leaf is in your body\'s shadow. In direct sun the leaf shines and the colour comes out wrong.';
+
+  @override
+  String get g3Chip => 'White paper';
+
+  @override
+  String get g3Title => 'Hold white paper behind it';
+
+  @override
+  String get g3Body =>
+      'If you can, hold a sheet of white paper behind the leaf. It helps the camera see the leaf\'s true colour.';
+
+  @override
+  String get g4Chip => '10 plants';
+
+  @override
+  String get g4Title => '10 plants across the field';
+
+  @override
+  String get g4Body =>
+      'Walk a zigzag a little way in from the bund and measure leaves of 10 different hills. Skip leaves with disease or insect damage.';
+
+  @override
+  String get g5Chip => 'Steady';
+
+  @override
+  String get g5Title => 'Hold the phone steady';
+
+  @override
+  String get g5Body =>
+      'Bring the middle of the leaf into the frame and hold the phone still, a hand span away. When all is right the app takes the photo itself.';
+
+  @override
+  String get gFlagLeaf => 'Flag leaf';
+
+  @override
+  String get gMeasureThis => 'Measure this leaf';
+
+  @override
+  String get gEar => 'Panicle';
+
+  @override
+  String get gLowerLeaf => 'Lower leaf';
+
+  @override
+  String get gStem => 'Stem';
+
+  @override
+  String get gSunBehind => 'Sun behind you';
+
+  @override
+  String get gLeafInShade => 'Leaf in shade';
+
+  @override
+  String get gWhitePaper => 'White paper';
+
+  @override
+  String get gZigzag => 'Zigzag';
+
+  @override
+  String get gHandSpan => 'A hand span';
+
+  @override
+  String get gAuto => 'Takes it itself';
+
+  @override
+  String get helpHowTitle => 'How to measure';
+
+  @override
+  String get helpHowBody =>
+      'Bring the top fully open leaf into the frame, in shade. After leaves of 10 plants the app shows the result.';
+
+  @override
+  String get helpSeeSteps => 'See the steps';
+
+  @override
+  String get helpChartTitle => 'Leaf Color Chart (LCC)';
+
+  @override
+  String get helpChartBody =>
+      'Pale yellowish green (2, 3) means low nitrogen; dark green (4, 5) means enough. The app matches the leaf colour to this chart. Between two panels the value is 2.5, 3.5 or 4.5.';
+
+  @override
+  String get helpChartLight => 'Low nitrogen';
+
+  @override
+  String get helpChartDark => 'Enough';
+
+  @override
+  String get helpRuleTitle => 'When to apply urea';
+
+  @override
+  String get helpRuleBody =>
+      'If 6 or more of the 10 leaves are below the limit, apply urea now. The limit is 3.5 for transplanted rice and 3 for direct-seeded rice. Then measure every 10 days until booting.';
+
+  @override
+  String get helpContactTitle => 'Contact';
+
+  @override
+  String get helpSourceTitle => 'Source';
+
+  @override
+  String get helpAppTitle => 'About the app';
+
+  @override
+  String get helpOffline =>
+      'The app works fully offline. Photos never leave the phone and are deleted after the measurement.';
 }

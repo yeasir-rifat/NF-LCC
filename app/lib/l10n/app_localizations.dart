@@ -410,7 +410,7 @@ abstract class AppLocalizations {
   /// No description provided for @placeholderWarning.
   ///
   /// In en, this message translates to:
-  /// **'Test version: LCC colors are not yet lab-measured. Consult your agriculture office before applying fertilizer.'**
+  /// **'Test version: LCC colours come from a phone photo of a real chart, not a lab measurement. Consult your agriculture office before applying fertilizer.'**
   String get placeholderWarning;
 
   /// No description provided for @helpContacts.
@@ -1468,6 +1468,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not taken yet'**
   String get notTakenYet;
+
+  /// No description provided for @guideStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of {total}'**
+  String guideStep(String n, String total);
+
+  /// No description provided for @guideNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get guideNext;
+
+  /// No description provided for @guideSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get guideSkip;
+
+  /// No description provided for @guideStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start measuring'**
+  String get guideStart;
+
+  /// No description provided for @guideDone.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get guideDone;
+
+  /// No description provided for @g1Chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf'**
+  String get g1Chip;
+
+  /// No description provided for @g1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'The top fully open leaf'**
+  String get g1Title;
+
+  /// No description provided for @g1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Not the new rolled leaf, but the fully open leaf just below it. Don\'t tear it off; leave it on the plant.'**
+  String get g1Body;
+
+  /// No description provided for @g2Chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Shade'**
+  String get g2Chip;
+
+  /// No description provided for @g2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the leaf in your shade'**
+  String get g2Title;
+
+  /// No description provided for @g2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand with the sun at your back so the leaf is in your body\'s shadow. In direct sun the leaf shines and the colour comes out wrong.'**
+  String get g2Body;
+
+  /// No description provided for @g3Chip.
+  ///
+  /// In en, this message translates to:
+  /// **'White paper'**
+  String get g3Chip;
+
+  /// No description provided for @g3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold white paper behind it'**
+  String get g3Title;
+
+  /// No description provided for @g3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'If you can, hold a sheet of white paper behind the leaf. It helps the camera see the leaf\'s true colour.'**
+  String get g3Body;
+
+  /// No description provided for @g4Chip.
+  ///
+  /// In en, this message translates to:
+  /// **'10 plants'**
+  String get g4Chip;
+
+  /// No description provided for @g4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'10 plants across the field'**
+  String get g4Title;
+
+  /// No description provided for @g4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk a zigzag a little way in from the bund and measure leaves of 10 different hills. Skip leaves with disease or insect damage.'**
+  String get g4Body;
+
+  /// No description provided for @g5Chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady'**
+  String get g5Chip;
+
+  /// No description provided for @g5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the phone steady'**
+  String get g5Title;
+
+  /// No description provided for @g5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring the middle of the leaf into the frame and hold the phone still, a hand span away. When all is right the app takes the photo itself.'**
+  String get g5Body;
+
+  /// No description provided for @gFlagLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Flag leaf'**
+  String get gFlagLeaf;
+
+  /// No description provided for @gMeasureThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure this leaf'**
+  String get gMeasureThis;
+
+  /// No description provided for @gEar.
+  ///
+  /// In en, this message translates to:
+  /// **'Panicle'**
+  String get gEar;
+
+  /// No description provided for @gLowerLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower leaf'**
+  String get gLowerLeaf;
+
+  /// No description provided for @gStem.
+  ///
+  /// In en, this message translates to:
+  /// **'Stem'**
+  String get gStem;
+
+  /// No description provided for @gSunBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun behind you'**
+  String get gSunBehind;
+
+  /// No description provided for @gLeafInShade.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf in shade'**
+  String get gLeafInShade;
+
+  /// No description provided for @gWhitePaper.
+  ///
+  /// In en, this message translates to:
+  /// **'White paper'**
+  String get gWhitePaper;
+
+  /// No description provided for @gZigzag.
+  ///
+  /// In en, this message translates to:
+  /// **'Zigzag'**
+  String get gZigzag;
+
+  /// No description provided for @gHandSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'A hand span'**
+  String get gHandSpan;
+
+  /// No description provided for @gAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes it itself'**
+  String get gAuto;
+
+  /// No description provided for @helpHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to measure'**
+  String get helpHowTitle;
+
+  /// No description provided for @helpHowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring the top fully open leaf into the frame, in shade. After leaves of 10 plants the app shows the result.'**
+  String get helpHowBody;
+
+  /// No description provided for @helpSeeSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'See the steps'**
+  String get helpSeeSteps;
+
+  /// No description provided for @helpChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf Color Chart (LCC)'**
+  String get helpChartTitle;
+
+  /// No description provided for @helpChartBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pale yellowish green (2, 3) means low nitrogen; dark green (4, 5) means enough. The app matches the leaf colour to this chart. Between two panels the value is 2.5, 3.5 or 4.5.'**
+  String get helpChartBody;
+
+  /// No description provided for @helpChartLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Low nitrogen'**
+  String get helpChartLight;
+
+  /// No description provided for @helpChartDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Enough'**
+  String get helpChartDark;
+
+  /// No description provided for @helpRuleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When to apply urea'**
+  String get helpRuleTitle;
+
+  /// No description provided for @helpRuleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If 6 or more of the 10 leaves are below the limit, apply urea now. The limit is 3.5 for transplanted rice and 3 for direct-seeded rice. Then measure every 10 days until booting.'**
+  String get helpRuleBody;
+
+  /// No description provided for @helpContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get helpContactTitle;
+
+  /// No description provided for @helpSourceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get helpSourceTitle;
+
+  /// No description provided for @helpAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About the app'**
+  String get helpAppTitle;
+
+  /// No description provided for @helpOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The app works fully offline. Photos never leave the phone and are deleted after the measurement.'**
+  String get helpOffline;
 }
 
 class _AppLocalizationsDelegate

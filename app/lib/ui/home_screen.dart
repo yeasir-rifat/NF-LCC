@@ -80,9 +80,11 @@ class HomeScreen extends StatelessWidget {
       Navigator.push(context, MaterialPageRoute(builder: (_) => const FieldSetupScreen()));
       return;
     }
-    final early = advise(f, const [], DateTime.now());
-    if (early.status == AdviceStatus.tooEarly || early.status == AdviceStatus.stopBooting) {
-      Navigator.push(context, MaterialPageRoute(builder: (_) => ResultScreen(advice: early)));
+    // Too early or already booting: explain instead of opening the camera.
+    // (advise() needs the ten readings, so it cannot be asked here.)
+    final gate = measureGate(f, DateTime.now());
+    if (gate != null) {
+      Navigator.push(context, MaterialPageRoute(builder: (_) => ResultScreen(advice: gate)));
       return;
     }
     s.startSession();

@@ -1,4 +1,7 @@
+import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dlcc/core/color.dart';
@@ -53,8 +56,43 @@ void main() {
     test('far color is rejected', () {
       expect(matchLcc(const Lab(60, 40, -30)).reason, MatchReason.tooFarFromChart);
     });
+    test('the phone exposure does not change the reading', () {
+      for (final lv in lccLevels) {
+        final (r, g, b) = labToLinear(lv.lab);
+        for (final gain in [0.5, 0.71, 1.41, 2.0]) {
+          expect(matchLcc(linearToLab(r * gain, g * gain, b * gain)).lcc, lv.value, reason: 'LCC ${lv.value} x$gain');
+        }
+      }
+    });
+    test('a leaf paler than panel 2 reads 2; a darker one than 5 reads 5', () {
+      final (r2, g2, b2) = labToLinear(lccLevels.first.lab);
+      final (r5, g5, b5) = labToLinear(lccLevels.last.lab);
+      expect(matchLcc(linearToLab(r2 * 1.1, g2 * 1.05, b2 * 0.7)).lcc, 2.0);
+      expect(matchLcc(linearToLab(r5 * 0.9, g5, b5 * 1.1)).lcc, 5.0);
+    });
     test('median of frames', () {
       expect(medianOfFrames([3.0, 3.5, 3.0, 4.0, 3.5]), 3.5);
+    });
+  });
+
+  testWidgets('the phone photo of the real IRRI card reads 2, 3, 4, 5', (tester) async {
+    await tester.runAsync(() async {
+      final codec = await ui.instantiateImageCodec(File('../docs/lcc-card/card-front-chart.jpg').readAsBytesSync());
+      final img = (await codec.getNextFrame()).image;
+      final rgba = (await img.toByteData(format: ui.ImageByteFormat.rawRgba))!.buffer.asUint8List();
+      final rgb = Uint8List(img.width * img.height * 3);
+      for (var i = 0, o = 0; i < rgba.length; i += 4, o += 3) {
+        rgb[o] = rgba[i];
+        rgb[o + 1] = rgba[i + 1];
+        rgb[o + 2] = rgba[i + 2];
+      }
+      final card = RgbImage(img.width, img.height, rgb);
+      // A small box in the middle of each panel, like the camera's colour box.
+      for (final (v, y) in [(2.0, 385), (3.0, 598), (4.0, 810), (5.0, 1020)]) {
+        final c = extractLeafColor(card, roi: Roi(540, y - 50, 50, 100), step: 1);
+        expect(c.ok, isTrue, reason: 'panel $v: ${c.reason}');
+        expect(matchLcc(c.lab!).lcc, v, reason: 'panel $v');
+      }
     });
   });
 
@@ -76,6 +114,21 @@ void main() {
       }
       return RgbImage(w, h, data);
     }
+
+    test('sun sheen over the leaf is refused, not read as a darker LCC', () {
+      final img = synthetic(2.5);
+      for (var y = 30; y < 90; y++) {
+        for (var x = 0; x < 160; x++) {
+          final d = 0.6 * math.exp(-((x - 80) * (x - 80) + (y - 60) * (y - 60)) / (2 * 22.0 * 22));
+          final i = (y * 160 + x) * 3;
+          for (var k = 0; k < 3; k++) {
+            final v = srgbToLinear(img.data[i + k] / 255);
+            img.data[i + k] = (linearToSrgb(v + (1 - v) * d) * 255).round();
+          }
+        }
+      }
+      expect(extractLeafColor(img, roi: Roi(0, 30, 160, 60), step: 1).reason, LeafReason.tooMuchGlare);
+    });
 
     for (final v in [2.0, 3.0, 3.5, 4.0]) {
       test('synthetic leaf $v', () {

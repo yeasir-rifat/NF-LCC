@@ -130,8 +130,16 @@ class _FieldPainter extends CustomPainter {
 }
 
 /// Text style from size and line height in px, as written in the design.
+/// Names the font itself: buttons and painters do not inherit the theme's.
 TextStyle dlTs(double size, double lineHeight, {FontWeight weight = FontWeight.w400, Color color = Dl.ink}) =>
-    TextStyle(fontSize: size, height: lineHeight / size, fontWeight: weight, color: color);
+    TextStyle(
+      fontFamily: Dl.font,
+      fontFamilyFallback: Dl.fontFallback,
+      fontSize: size,
+      height: lineHeight / size,
+      fontWeight: weight,
+      color: color,
+    );
 
 /// Screen header: plain back arrow and title. No background on the icon.
 class DlHeader extends StatelessWidget {
@@ -160,9 +168,12 @@ class DlHeader extends StatelessWidget {
 /// 64px pill primary button.
 class DlPrimaryButton extends StatelessWidget {
   final IconData? icon;
+
+  /// Icon after the label (e.g. an arrow for "next").
+  final IconData? trailingIcon;
   final String label;
   final VoidCallback? onTap;
-  const DlPrimaryButton({super.key, this.icon, required this.label, required this.onTap});
+  const DlPrimaryButton({super.key, this.icon, this.trailingIcon, required this.label, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -190,6 +201,7 @@ class DlPrimaryButton extends StatelessWidget {
                     child: Text(label, style: dlTs(19, 26, weight: FontWeight.w700, color: fg)),
                   ),
                 ),
+                if (trailingIcon != null) ...[const SizedBox(width: 8), Icon(trailingIcon, color: fg, size: 24)],
               ]),
             ),
           ),

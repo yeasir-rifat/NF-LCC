@@ -179,7 +179,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get placeholderWarning =>
-      'পরীক্ষামূলক সংস্করণ: LCC রঙ এখনো ল্যাবে মাপা হয়নি। সার দেওয়ার আগে কৃষি অফিসের পরামর্শ নিন।';
+      'পরীক্ষামূলক সংস্করণ: LCC রং একটি ফোনে তোলা আসল চার্টের ছবি থেকে নেওয়া, ল্যাবে মাপা নয়। সার দেওয়ার আগে কৃষি অফিসের পরামর্শ নিন।';
 
   @override
   String get helpContacts =>
@@ -778,4 +778,147 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get notTakenYet => 'এখনো তোলা হয়নি';
+
+  @override
+  String guideStep(String n, String total) {
+    return 'ধাপ $n / $total';
+  }
+
+  @override
+  String get guideNext => 'পরের ধাপ';
+
+  @override
+  String get guideSkip => 'বাদ দিন';
+
+  @override
+  String get guideStart => 'মাপা শুরু করুন';
+
+  @override
+  String get guideDone => 'ঠিক আছে';
+
+  @override
+  String get g1Chip => 'পাতা';
+
+  @override
+  String get g1Title => 'সবচেয়ে উপরের পুরো খোলা পাতা';
+
+  @override
+  String get g1Body =>
+      'একদম নতুন গোটানো পাতা নয়, তার ঠিক নিচের পুরো খোলা পাতাটি নিন। পাতা ছিঁড়বেন না, গাছেই থাকুক।';
+
+  @override
+  String get g2Chip => 'ছায়া';
+
+  @override
+  String get g2Title => 'পাতা নিজের ছায়ায় রাখুন';
+
+  @override
+  String get g2Body =>
+      'সূর্যকে পিঠের দিকে রেখে দাঁড়ান, যাতে পাতাটি আপনার শরীরের ছায়ায় পড়ে। সরাসরি রোদে পাতা চকচক করে, রং ভুল আসে।';
+
+  @override
+  String get g3Chip => 'সাদা কাগজ';
+
+  @override
+  String get g3Title => 'পেছনে সাদা কাগজ ধরুন';
+
+  @override
+  String get g3Body =>
+      'সম্ভব হলে পাতার পেছনে একটা সাদা কাগজ বা খাতার পাতা ধরুন। তাতে ক্যামেরা পাতার আসল রং ঠিকমতো দেখে।';
+
+  @override
+  String get g4Chip => '১০টি গাছ';
+
+  @override
+  String get g4Title => 'জমির ১০ জায়গার ১০টি গাছ';
+
+  @override
+  String get g4Body =>
+      'আইল থেকে একটু ভেতরে গিয়ে আঁকাবাঁকা পথে হেঁটে ১০টি আলাদা গোছার পাতা মাপুন। রোগ বা পোকা লাগা পাতা বাদ দিন।';
+
+  @override
+  String get g5Chip => 'স্থির';
+
+  @override
+  String get g5Title => 'ফোন স্থির রাখুন';
+
+  @override
+  String get g5Body =>
+      'পাতার মাঝখান ফ্রেমের ভেতরে এনে ফোন এক বিঘত দূরে স্থির ধরুন। সব ঠিক থাকলে অ্যাপ নিজেই ছবি তুলবে।';
+
+  @override
+  String get gFlagLeaf => 'ফ্ল্যাগ লিফ';
+
+  @override
+  String get gMeasureThis => 'এই পাতা মাপুন';
+
+  @override
+  String get gEar => 'শীষ';
+
+  @override
+  String get gLowerLeaf => 'নিচের পাতা';
+
+  @override
+  String get gStem => 'কাণ্ড';
+
+  @override
+  String get gSunBehind => 'সূর্য পেছনে';
+
+  @override
+  String get gLeafInShade => 'পাতা ছায়ায়';
+
+  @override
+  String get gWhitePaper => 'সাদা কাগজ';
+
+  @override
+  String get gZigzag => 'আঁকাবাঁকা পথে';
+
+  @override
+  String get gHandSpan => 'এক বিঘত';
+
+  @override
+  String get gAuto => 'নিজেই তুলবে';
+
+  @override
+  String get helpHowTitle => 'কীভাবে মাপবেন';
+
+  @override
+  String get helpHowBody =>
+      'গাছের সবচেয়ে উপরের পুরো খোলা পাতা ছায়ায় রেখে ফ্রেমে আনুন। ১০টি গাছের পাতা মাপলে অ্যাপ ফল দেখাবে।';
+
+  @override
+  String get helpSeeSteps => 'ধাপে ধাপে দেখুন';
+
+  @override
+  String get helpChartTitle => 'পাতার রং চার্ট (LCC)';
+
+  @override
+  String get helpChartBody =>
+      'হালকা হলুদাভ সবুজ পাতা (২, ৩) মানে নাইট্রোজেন কম; গাঢ় সবুজ (৪, ৫) মানে যথেষ্ট। অ্যাপ পাতার রং এই চার্টের সাথে মিলিয়ে মান দেয়। দুই ঘরের মাঝামাঝি হলে মান হয় ২.৫, ৩.৫ বা ৪.৫।';
+
+  @override
+  String get helpChartLight => 'নাইট্রোজেন কম';
+
+  @override
+  String get helpChartDark => 'যথেষ্ট';
+
+  @override
+  String get helpRuleTitle => 'ইউরিয়া কখন দেবেন';
+
+  @override
+  String get helpRuleBody =>
+      '১০টি পাতার মধ্যে ৬টি বা তার বেশি পাতা সীমার নিচে হলে এখনই ইউরিয়া দিন। রোপা ধানে সীমা ৩.৫, বোনা ধানে ৩। এরপর ১০ দিন পরপর মাপুন, থোড় আসা পর্যন্ত।';
+
+  @override
+  String get helpContactTitle => 'যোগাযোগ';
+
+  @override
+  String get helpSourceTitle => 'তথ্যের উৎস';
+
+  @override
+  String get helpAppTitle => 'অ্যাপ সম্পর্কে';
+
+  @override
+  String get helpOffline =>
+      'অ্যাপ পুরোপুরি ইন্টারনেট ছাড়া চলে। ছবি ফোনের বাইরে কোথাও যায় না, মাপা শেষে মুছে যায়।';
 }

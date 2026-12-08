@@ -118,13 +118,9 @@ FrameQuality assessFrame({
   } else if (sharp < ScanTuning.blurMin) {
     check = Check.blurry;
   } else {
-    final m = matchLcc(leaf.lab!, kL: 2); // camera mode: exposure not controlled
+    final m = matchLcc(leaf.lab!); // chromaticity: the phone's exposure does not matter
     lcc = m.lcc;
-    check = switch (m.reason) {
-      MatchReason.ok => Check.ok,
-      MatchReason.tooFarFromChart => Check.colourFar,
-      MatchReason.ambiguous => Check.ambiguous,
-    };
+    check = m.ok ? Check.ok : Check.colourFar;
   }
   return FrameQuality(check, lcc, sharp, motion, leaf.leafFraction, grid);
 }

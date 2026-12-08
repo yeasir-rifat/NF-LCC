@@ -84,8 +84,7 @@ class ReviewScreen extends StatelessWidget {
                     SizedBox(
                       height: 40,
                       child: Center(
-                        child: Text(t.resultAfterAll,
-                            style: dlTs(14, 20, weight: FontWeight.w700, color: Dl.muted)),
+                        child: Text(t.resultAfterAll, style: dlTs(14, 20, weight: FontWeight.w700, color: Dl.muted)),
                       ),
                     ),
                 ]),
@@ -139,14 +138,18 @@ Future<void> _showLeaf(BuildContext context, int index, LeafShot? shot, double t
                   icon: const Icon(Icons.photo_camera_outlined),
                   label: Text(t.retake),
                   style: TextButton.styleFrom(
-                      foregroundColor: Dl.primary, minimumSize: const Size(0, 48), textStyle: dlTs(15, 20, weight: FontWeight.w700)),
+                      foregroundColor: Dl.primary,
+                      minimumSize: const Size(0, 48),
+                      textStyle: dlTs(15, 20, weight: FontWeight.w700)),
                 ),
               ),
               Expanded(
                 child: FilledButton(
                   onPressed: () => Navigator.pop(ctx, false),
                   style: FilledButton.styleFrom(
-                      backgroundColor: Dl.primary, minimumSize: const Size(0, 48), textStyle: dlTs(15, 20, weight: FontWeight.w700)),
+                      backgroundColor: Dl.primary,
+                      minimumSize: const Size(0, 48),
+                      textStyle: dlTs(15, 20, weight: FontWeight.w700)),
                   child: Text(t.close),
                 ),
               ),
@@ -185,39 +188,54 @@ class _LeafTile extends StatelessWidget {
         const SizedBox(width: 10),
         Expanded(
           child: ok
-              ? Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  // Leaf number with the badge top right; the number shrinks
-                  // a little instead of being cut ("Leaf 10" in English).
-                  Row(children: [
-                    Expanded(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
-                        child: Text(t.leafN(digits(context, '${index + 1}')),
-                            style: dlTs(11, 14, weight: FontWeight.w700, color: Dl.muted)),
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    _Tag(low: x.lcc! < threshold, compact: true),
-                  ]),
-                  const SizedBox(height: 2),
-                  Text(num1(context, x.lcc!), style: dlTs(20, 22, weight: FontWeight.w700)),
-                  const SizedBox(height: 2),
-                  LccMiniBar(value: x.lcc!),
-                ])
-              : Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(t.leafN(digits(context, '${index + 1}')),
-                      style: dlTs(11, 14, weight: FontWeight.w700, color: ink)),
-                  Text(missing ? t.notTakenYet : t.retake,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: dlTs(missing ? 14 : 16, missing ? 18 : 22, weight: FontWeight.w700, color: ink)),
-                  if (x?.problem != null)
-                    Text(problemText(t, x!.problem!),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: dlTs(12, 16, color: Dl.errorInk)),
-                ]),
+              ? Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                      // Leaf number with the badge top right; the number shrinks
+                      // a little instead of being cut ("Leaf 10" in English).
+                      Row(children: [
+                        Expanded(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            // Sized by the longest label ("Leaf 10"), so every
+                            // tile shrinks by the same amount.
+                            child: Stack(children: [
+                              ExcludeSemantics(
+                                child: Opacity(
+                                  opacity: 0,
+                                  child: Text(t.leafN(digits(context, '10')),
+                                      style: dlTs(11, 14, weight: FontWeight.w700, color: Dl.muted)),
+                                ),
+                              ),
+                              Text(t.leafN(digits(context, '${index + 1}')),
+                                  style: dlTs(11, 14, weight: FontWeight.w700, color: Dl.muted)),
+                            ]),
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        _Tag(low: x.lcc! < threshold, compact: true),
+                      ]),
+                      const SizedBox(height: 2),
+                      Text(num1(context, x.lcc!), style: dlTs(20, 22, weight: FontWeight.w700)),
+                      const SizedBox(height: 2),
+                      LccMiniBar(value: x.lcc!),
+                    ])
+              : Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                      Text(t.leafN(digits(context, '${index + 1}')),
+                          style: dlTs(11, 14, weight: FontWeight.w700, color: ink)),
+                      Text(missing ? t.notTakenYet : t.retake,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: dlTs(missing ? 14 : 16, missing ? 18 : 22, weight: FontWeight.w700, color: ink)),
+                      if (x?.problem != null)
+                        Text(problemText(t, x!.problem!),
+                            maxLines: 2, overflow: TextOverflow.ellipsis, style: dlTs(12, 16, color: Dl.errorInk)),
+                    ]),
         ),
       ]),
     );
@@ -226,7 +244,9 @@ class _LeafTile extends StatelessWidget {
       button: true,
       child: Material(
         color: ok ? Dl.surface : (missing ? Dl.ground : Dl.errorSoft),
-        shape: ok ? RoundedRectangleBorder(borderRadius: r, side: const BorderSide(color: Dl.line)) : RoundedRectangleBorder(borderRadius: r),
+        shape: ok
+            ? RoundedRectangleBorder(borderRadius: r, side: const BorderSide(color: Dl.line))
+            : RoundedRectangleBorder(borderRadius: r),
         elevation: 0,
         child: InkWell(
           borderRadius: r,
@@ -297,7 +317,8 @@ class _Tag extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: compact ? 6 : 7, vertical: 1),
       decoration: BoxDecoration(color: low ? Dl.actSoft : Dl.tint, borderRadius: BorderRadius.circular(Dl.rBadge)),
-      child: Text(low ? t.tagLow : t.tagOk, style: dlTs(11, 16, weight: FontWeight.w700, color: low ? Dl.actInk : Dl.primary)),
+      child: Text(low ? t.tagLow : t.tagOk,
+          style: dlTs(11, 16, weight: FontWeight.w700, color: low ? Dl.actInk : Dl.primary)),
     );
   }
 }
@@ -366,9 +387,13 @@ class _SummaryCard extends StatelessWidget {
           runSpacing: 4,
           children: [
             Wrap(spacing: 12, runSpacing: 4, children: [
-              key(const DecoratedBox(decoration: BoxDecoration(color: Dl.amber, borderRadius: BorderRadius.all(Radius.circular(2)))),
+              key(
+                  const DecoratedBox(
+                      decoration: BoxDecoration(color: Dl.amber, borderRadius: BorderRadius.all(Radius.circular(2)))),
                   t.legendBelowN(digits(context, '$below'))),
-              key(const DecoratedBox(decoration: BoxDecoration(color: Dl.leaf, borderRadius: BorderRadius.all(Radius.circular(2)))),
+              key(
+                  const DecoratedBox(
+                      decoration: BoxDecoration(color: Dl.leaf, borderRadius: BorderRadius.all(Radius.circular(2)))),
                   t.legendOkN(digits(context, '$okCount'))),
               if (left > 0)
                 key(const CustomPaint(painter: _DashedBorder(Dl.error, 2)), t.legendLeftN(digits(context, '$left'))),
@@ -425,8 +450,7 @@ class _DashedBorder extends CustomPainter {
       ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
-    final path = Path()
-      ..addRRect(RRect.fromRectAndRadius((Offset.zero & size).deflate(0.75), Radius.circular(radius)));
+    final path = Path()..addRRect(RRect.fromRectAndRadius((Offset.zero & size).deflate(0.75), Radius.circular(radius)));
     for (final m in path.computeMetrics()) {
       for (double d = 0; d < m.length; d += 6) {
         canvas.drawPath(m.extractPath(d, d + 3.5), p);
